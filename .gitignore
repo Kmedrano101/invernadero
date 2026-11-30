@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+.env.*
+.claude/
+# Versiones de STL obsoletas: no mezclar con cad/stl
+cad/stl_anterior/
+cad/stl_bolsillo_integrado/

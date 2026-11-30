@@ -1,0 +1,201 @@
+<title>Torre Modular Imprimible</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: companion sheet to the pilot drawing, same family
+   IDEA a kit of printed rings you stack and multiply
+   PICTURE live 3D of the real STL geometry, driven by module and tower count
+   COLOUR leaf greens, water blue, drain rust on white
+   TYPE Barlow Condensed + Barlow
+   LAYOUT laptop: 3D left, controls and live figures right; phone: 3D, then controls */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1611);--ink:light-dark(#10261b,#e4f1e8);--mut:light-dark(#4a6355,#9fb8a9);--line:light-dark(#c5d6cb,#2c4436);--leaf:light-dark(#2c8a45,#5fc27a);--leaf2:light-dark(#dff1e3,#16301f);--water:light-dark(#0969c4,#5eb0ff);--drain:light-dark(#a8480f,#f0965a);--pipe:light-dark(#cfd6d2,#5c6a62);--soil:light-dark(#b58560,#8f6242)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,3vw,44px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin:auto}
+.tint{background:var(--leaf2)}
+h1,h2{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.08;margin:0 0 10px;text-wrap:balance}
+h1{font-size:clamp(32px,4vw,46px)}
+h2{font-size:28px}
+p{margin:8px 0;max-width:70ch}
+.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(250px,1fr);gap:28px;margin-top:14px}
+#v{height:740px;background:var(--leaf2);cursor:grab;touch-action:pan-y;position:relative}
+#v canvas{display:block}
+.ctl label{display:flex;justify-content:space-between;font-weight:600}
+.ctl input{width:100%;min-height:40px;accent-color:var(--leaf)}
+dl{display:grid;grid-template-columns:1fr auto;margin:10px 0 0}
+dt,dd{margin:0;padding:7px 0;border-bottom:1px solid var(--line)}
+dd{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
+figure{margin:0}
+figcaption{color:var(--mut);font-size:15px;margin-top:6px}
+.scroll{overflow-x:auto}
+svg{display:block;width:100%;height:auto;max-height:620px}
+svg text{font:500 14px Barlow,sans-serif;fill:var(--ink)}
+svg .w{fill:var(--water)}
+svg .r{fill:var(--drain)}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+li{margin-bottom:7px}
+ol,ul{padding-left:22px;margin:0}
+#warn{color:var(--drain);min-height:3em;font-size:15px}
+@media(max-width:640px){.hero,.two{grid-template-columns:minmax(0,1fr)}#v{height:400px}table{font-size:14px}}
+</style>
+<div class="band"><div class="in">
+<h1>Torre modular: apila anillos para crecer, repite torres para escalar</h1>
+<p>Versión para cama de 256 mm. Compara riego en cascada y por goteros. Geometría real de los STL. Tres módulos de 4 dan las 12 plantas del piloto. Diseño sin imprimir ni probar.</p>
+<div class="hero"><div id="v" role="img" aria-label="Modelo 3D de la torre modular"></div>
+<div class="ctl">
+<label for="r">Riego</label><select id="r" style="width:100%;min-height:44px;font:inherit;background:var(--bg);color:var(--ink);border:1px solid var(--line);margin-bottom:8px"><option value="c">Cascada: solo arriba, recirculada</option><option value="g">Un gotero por planta</option></select>
+<label for="n">Plantas por módulo</label><select id="n" style="width:100%;min-height:44px;font:inherit;background:var(--bg);color:var(--ink);border:1px solid var(--line);margin-bottom:8px"><option value="3">3, lechuga grande</option><option value="4" selected>4, lechuga mediana o albahaca</option><option value="6">6, hierbas, rúcula o lechuga mini</option></select>
+<label for="m">Módulos por torre <output id="mo"></output></label><input id="m" type="range" min="1" max="6" value="3">
+<label for="t">Torres <output id="to"></output></label><input id="t" type="range" min="1" max="6" value="1">
+<label for="x">Separar piezas</label><input id="x" type="range" min="0" max="100" value="0">
+<dl id="fig"></dl><p id="warn"></p></div></div>
+</div></div>
+<div class="band tint"><div class="in two">
+<figure><h2>Cascada: el agua baja de plato en plato</h2><svg id="cut" viewBox="0 120 560 520" role="img" aria-label="Corte de la torre con mástil, sustrato, montante de riego y drenaje"></svg><figcaption>Corte esquemático. Cada plato vuelve a repartir el agua sobre los bolsillos del nivel inferior; lo que sobra vuelve al depósito.</figcaption></figure>
+<figure><h2>Dónde caben hasta seis torres</h2><svg id="pl" viewBox="0 0 440 600" role="img" aria-label="Planta del invernadero con seis posiciones de torre"></svg><figcaption>Círculos: hueco de cada torre con follaje, 58 cm. Pasillo central de 62 cm. Centros a 80 cm.</figcaption></figure>
+</div></div>
+<div class="band"><div class="in two">
+<figure><h2>Canastilla comercial sobre un aro impreso</h2><svg id="cup" viewBox="0 -65 600 705" role="img" aria-label="Corte a escala de la boca con aro adaptador y canastilla comercial"></svg><figcaption>Corte a escala de un nivel de 4 plantas con una canastilla de 50 mm de alto, 30 mm de base y aro de 50 mm.</figcaption></figure>
+<div><h2>El aro absorbe la diferencia entre marcas</h2><ul>
+<li>La boca del módulo es fija: 56 mm (3 y 4 plantas) o 48 mm (6 plantas).</li>
+<li>El aro reduce el paso a 44, 46, 48, 50 o 52 mm. Para la boca de 48: 38, 40, 42 o 44.</li>
+<li>Cambiar de marca exige imprimir aros de 4 a 11 g, no módulos.</li>
+<li>Geotextil sobre platos, rejilla y alrededor del tallo; tapón en bocas sin planta.</li></ul>
+<h2 style="margin-top:24px">Cómo elegir el aro</h2><ol>
+<li>Imprime la galga, con agujeros de 38 a 52 mm. Los puntos en relieve indican la posición: uno es 38, ocho es 52.</li>
+<li>Elige el agujero <strong>más pequeño</strong> por el que baja el cuerpo y en el que el borde se queda apoyado.</li>
+<li>Comprueba que el borde no supera 62 mm y que la altura no pasa de 52 mm.</li></ol>
+<h2 style="margin-top:24px">Cómo se llena</h2><ol>
+<li>Plato con geotextil, módulo, aros y canastillas vacías.</li>
+<li>Coco y perlita <strong>húmedos</strong> por arriba, sin apretar.</li>
+<li>Coco en cada canastilla, cepellón y geotextil.</li></ol></div>
+</div></div>
+<div class="band tint"><div class="in">
+<h2>La cascada quita piezas, pero comparte el agua</h2>
+<div class="scroll"><table><thead><tr><th>Parte</th><th>Goteros</th><th>Cascada</th></tr></thead><tbody>
+<tr><td>Emisores</td><td>12 goteros y microtubos</td><td>1 entrada y 2 platos impresos</td></tr>
+<tr><td>Circuito</td><td>Drenaje recogido, no vuelve</td><td><strong>Cerrado: vuelve al depósito</strong></td></tr>
+<tr><td>Caudal</td><td>0,40 L/min a 1,5 bar</td><td>~1 L/min a baja presión</td></tr>
+<tr><td>Bomba de 8 bar</td><td>Alivio + regulador 1,5 bar</td><td>Alivio + llave de aguja con retorno</td></tr>
+<tr><td>Se elimina</td><td></td><td>Regulador, goteros, estacas, válvula NC, ventosa</td></tr>
+<tr><td>Caudalímetro</td><td>Cerca de su mínimo</td><td>En rango: avisa mejor de un bloqueo</td></tr>
+<tr><td>Reparto</td><td>Igual en todas</td><td>Arriba más fresco, abajo más salino</td></tr>
+<tr><td>Si se obstruye un punto</td><td>Una planta</td><td>Entrada: las 12; plato: niveles inferiores</td></tr>
+<tr><td>Enfermedades</td><td>Menos contagio por agua</td><td>La raíz enferma contagia al circuito</td></tr>
+<tr><td>Solución</td><td>Lote y drenaje aparte</td><td>Vigilar EC/pH 2-3 veces por semana y renovar</td></tr>
+<tr><td>Plantón recién puesto</td><td>Recibe agua directa</td><td>Riego manual hasta que enraíce en la columna</td></tr>
+<tr><td>Energía de bomba, 12 plantas</td><td>~23 Wh/día</td><td>~36 Wh/día</td></tr>
+<tr><td>Qué valida</td><td>Riego directo a cada raíz</td><td>Torre por cascada</td></tr></tbody></table></div>
+</div></div>
+<div class="band"><div class="in two">
+<div><h2>Piezas e impresión</h2><div class="scroll"><table><thead><tr><th>Pieza</th><th>Uds.</th><th>Caja, mm</th><th>Masa</th></tr></thead><tbody>
+<tr><td>Módulo de 4</td><td>3</td><td>205 × 205 × 212</td><td>420 g</td></tr>
+<tr><td>Base con salida</td><td>1</td><td>177 × 177 × 60</td><td>309 g</td></tr>
+<tr><td>Rejilla</td><td>1</td><td>163 × 163 × 6</td><td>137 g</td></tr>
+<tr><td>Plato repartidor</td><td>2</td><td>163 × 163 × 18</td><td>128 g</td></tr>
+<tr><td>Cubeta superior</td><td>1</td><td>170 × 170 × 52</td><td>276 g</td></tr>
+<tr><td>Tapa</td><td>1</td><td>170 × 170 × 13</td><td>97 g</td></tr>
+<tr><td>Aro (ejemplo de 46)</td><td>12</td><td>62 × 62 × 8</td><td>9 g</td></tr>
+<tr><td><strong>Total 12 plantas</strong></td><td>21</td><td></td><td><strong>≈ 2,44 kg</strong></td></tr>
+</tbody></table></div><p>Masa en PETG macizo, sin soportes ni pérdidas. Cajas con la pieza girada en la cama. Los módulos de 3 y 6 miden hasta 239 × 239 mm: caben justo en 256, revísalo en el laminador.</p></div>
+<div><h2>Ajustes de partida</h2><ul>
+<li><strong>PETG o ASA</strong>, opaco y claro por fuera. El PLA se deforma con el calor del invernadero.</li>
+<li>Paredes macizas, 5-6 perímetros; cama y cámara calientes si usas ASA, con ventilación.</li>
+<li>Módulo con la espiga abajo. Bolsillos a 45°, pensados para ir sin soportes; revisa el laminado.</li>
+<li>Boquilla de acero inoxidable y filamento sin aditivos dudosos. Una pieza impresa <strong>no es apta alimentaria certificada</strong>.</li>
+<li>Los bordes entre capas retienen biopelícula: forra con geotextil y lava entre ciclos.</li>
+</ul></div></div></div>
+<div class="band tint"><div class="in two">
+<div><h2>Orden de montaje</h2><ol>
+<li>Imprime <strong>un solo módulo, la base y la rejilla</strong>; prueba encaje, fugas y drenaje.</li>
+<li>Ancla el mástil al suelo y pasa el bloque por él.</li>
+<li>Coloca base, rejilla y geotextil; la salida cae al depósito bajo.</li><li>Enfila cada módulo girado 45° (60° si es de 3, 30° si es de 6). Desde el segundo, lleva un plato con geotextil: la marca mira a un bolsillo propio.</li><li>Pon cubeta y tapa; ajusta la llave a 1 L/min sin que rebose.</li><li>Mide el agua que recibe cada bolsillo y compárala entre niveles.</li></ol></div>
+<div><h2>Antes de elegirla</h2><ul>
+<li>La cascada es el riego que usaba la torre de este ensayo: dio <strong>95 g por lechuga frente a 138 g</strong> en tubos horizontales. También influían la luz artificial y la sombra. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC5001193">Touliatos 2016</a></li>
+<li>Con la misma agua que consumen más un 20 %, al nivel bajo llegaría la solución hasta 2,1 veces más concentrada (cota superior). Circulando 36 L/día, 1,15 veces.</li>
+<li>Más plantas por módulo es menos sustrato: 1,36, 1,02 o 0,68 L por planta como máximo. La reserva en punta baja a unos 0,7, 0,5 y 0,35 días.</li>
+<li>Pesa ~15 kg y mide ~90 cm: <strong>sin anclar, vuelca</strong>.</li>
+</ul></div></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),V=n=>`var(--${n})`,nf=(n,d=1)=>n.toLocaleString('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d});
+const POS=[[.5,2.2],[1.7,2.2],[.5,1.4],[1.7,1.4],[.5,.6],[1.7,.6]];
+const T=(x,y,t,a='start',c='')=>`<text x="${x}" y="${y}" text-anchor="${a}" class="${c}">${t}</text>`;
+const L=(a,b,c,d,s='ink',w=1.5,x='')=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${V(s)}" stroke-width="${w}" ${x}/>`;
+const leaf=(x,y,s,r=0)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})" fill="${V('leaf')}"><path d="M0 0C-9-4-16-16-13-28C-4-22 0-10 0 0Z"/><path d="M0 0C9-4 16-16 13-28C4-22 0-10 0 0Z"/><path d="M0 0C-6-12-5-24 0-34C5-24 6-12 0 0Z"/></g>`;
+const plan=n=>{const k=165,X=x=>36+x*k,Y=y=>555-y*k;let h=`<rect x="${X(0)}" y="${Y(3.1)}" width="${2.2*k}" height="${3.1*k}" fill="${V('bg')}" stroke="${V('ink')}" stroke-width="3"/>`;
+POS.forEach(([x,y],i)=>{const on=i<n;h+=`<circle cx="${X(x)}" cy="${Y(y)}" r="${.29*k}" fill="${on?V('leaf'):'none'}" fill-opacity=".35" stroke="${V('leaf')}" stroke-width="1.5" ${on?'':'stroke-dasharray="4 4"'}/><circle cx="${X(x)}" cy="${Y(y)}" r="${.085*k}" fill="${V('pipe')}" stroke="${V('ink')}"/>`+T(X(x),Y(y)+62,'Torre '+(i+1),'middle')});
+h+=`<rect x="${X(.12)}" y="${Y(2.98)}" width="${.32*k}" height="${.32*k}" fill="${V('water')}"/>`+T(X(.5),Y(2.85),'Depósito y bomba')+`<rect x="${X(1.75)}" y="${Y(3.04)}" width="${.38*k}" height="${.2*k}" fill="${V('pipe')}" stroke="${V('ink')}"/>`+T(X(1.94),Y(2.74),'Batería','middle');
+h+=T(X(1.1),Y(1.8),'Pasillo','middle')+L(X(.75),Y(0),X(1.45),Y(0),'leaf2',6)+T(X(1.1),Y(0)+20,'Puerta','middle')+T(X(1.1),Y(3.1)-10,'220 × 310 cm','middle');$('pl').innerHTML=h};
+{const k=440,X=r=>255+r*k,Y=z=>600-z*k;let h=L(30,Y(0),540,Y(0),'ink',3);
+h+=`<rect x="${X(-.2)}" y="${Y(.2)}" width="${.4*k}" height="${.2*k}" fill="${V('pipe')}" stroke="${V('ink')}"/><rect x="${X(-.085)}" y="${Y(.86)}" width="${.17*k}" height="${.6*k}" fill="${V('soil')}"/>`;
+h+=`<rect x="${X(-.085)}" y="${Y(.86)}" width="${.17*k}" height="${.66*k}" fill="none" stroke="${V('ink')}" stroke-width="3"/><rect x="${X(-.016)}" y="${Y(.93)}" width="${.032*k}" height="${.93*k}" fill="${V('bg')}" stroke="${V('ink')}"/>`;
+[0,1,2].forEach(i=>{const z=.26+i*.2,r=z+.112;if(i){h+=L(X(-.085),Y(z),X(.085),Y(z),'ink',4);[-1,1].forEach(s=>h+=L(X(s*.055),Y(z)+3,X(s*.055),Y(z-.06),'water',3,'stroke-dasharray="4 4"'))}
+[-1,1].forEach(s=>{h+=`<path d="M${X(s*.085)} ${Y(r-.075)}L${X(s*.126)} ${Y(r-.02)}L${X(s*.087)} ${Y(r+.02)}L${X(s*.085)} ${Y(r)}Z" fill="${V('soil')}" stroke="${V('ink')}" stroke-width="2"/>`+leaf(X(s*.108),Y(r),2,s*42)})});
+h+=`<rect x="${X(-.085)}" y="${Y(.9)}" width="${.17*k}" height="${.04*k}" fill="${V('water')}" stroke="${V('ink')}" stroke-width="2"/>`;
+[-1,1].forEach(s=>h+=L(X(s*.055),Y(.86),X(s*.055),Y(.8),'water',3,'stroke-dasharray="4 4"'));
+h+=`<path d="M${X(-.36)} ${Y(.1)}V${Y(.03)}H${X(.33)}V${Y(1)}H${X(.05)}V${Y(.9)}" fill="none" stroke="${V('water')}" stroke-width="4"/><rect x="${X(.28)}" y="${Y(.16)}" width="${.1*k}" height="${.08*k}" fill="${V('pipe')}" stroke="${V('ink')}"/>`;
+h+=T(X(.39),Y(.11),'Bomba')+T(X(.36),Y(.62),'Subida','start','w')+T(X(.36),Y(.62)+18,'PE16, 1 L/min','start','w')+T(X(.14),Y(1)-8,'Cubeta superior','start','w');
+h+=L(X(-.085),Y(.215),X(-.36),Y(.215),'drain',6)+L(X(-.36),Y(.215),X(-.36),Y(.15),'drain',6)+`<rect x="${X(-.55)}" y="${Y(.17)}" width="${.33*k}" height="${.17*k}" fill="${V('bg')}" stroke="${V('water')}" stroke-width="2"/><rect x="${X(-.55)}" y="${Y(.13)}" width="${.33*k}" height="${.13*k}" fill="${V('water')}" fill-opacity=".3"/>`+T(X(-.385),Y(.07),'Depósito bajo','middle');
+h+=T(X(-.11),Y(.12),'Bloque','middle')+T(15,Y(1),'Mástil DN32 anclado')+T(15,Y(.66),'Plato repartidor','start','w')+L(128,Y(.66)-4,X(-.09),Y(.66),'mut',1);
+$('cut').innerHTML=h}
+{const k=2.9,X=r=>60+r*k,Y=z=>600-z*k,pg=(P,f,s='ink',w=2)=>`<polygon points="${P.map(([r,z])=>X(r)+','+Y(z)).join(' ')}" fill="${f}" stroke="${V(s)}" stroke-width="${w}"/>`;
+const q=Math.SQRT1_2,U=(d,o)=>[108+(d*q)+(o*q),112+(d*q)-(o*q)],wl=o=>{const a=U(0,o);return[85,a[1]-(a[0]-85)]};
+let h=pg([[16,-6],[82.2,-6],[82.2,195],[16,195]],V('soil'),'soil',0)+pg([[82,wl(-28)[1]],U(-7,-28),U(-7,28),[82,wl(28)[1]-3]],V('soil'),'soil',0);
+h+=pg([[0,-12],[16,-12],[16,205],[0,205]],V('pipe'));
+h+=pg([[82.2,wl(-30.4)[1]],[85,wl(-30.4)[1]],[85,200],[82.2,200]],V('bg'))+pg([[82.2,-12],[85,-12],[85,wl(30.4)[1]],[82.2,wl(30.4)[1]-2.8]],V('bg'));
+h+=pg([wl(28),U(0,28),U(0,30.4),wl(30.4)],V('bg'));
+h+=pg([U(-48,-15),U(2,-24),U(2,-27.5),U(4,-27.5),U(4,-22.5),U(-46,-13.4),U(-46,13.4),U(4,22.5),U(4,27.5),U(2,27.5),U(2,24),U(-48,15)],V('ink'),'ink',1);
+[-40,-32,-24,-16].forEach(d=>[-1,1].forEach(s=>{const w=15+(d+48)*.18,a=U(d,s*(w-4)),b=U(d,s*(w+3));h+=L(X(a[0]),Y(a[1]),X(b[0]),Y(b[1]),'soil',7)}));
+[-1,1].forEach(s=>{h+=pg([U(0,s*25),U(2,s*25),U(2,s*31),U(0,s*31)],V('water'),'water',1)+pg([U(0,s*25),U(-6,s*25),U(-6,s*27.7),U(0,s*27.7)],V('water'),'water',1)});
+const pl=z=>pg([[19.5,z],[79,z],[79,z+5],[19.5,z+5]],V('water'),'water',1)+L(X(19),Y(z+6.5),X(79),Y(z+6.5),'ink',2.5,'stroke-dasharray="5 3"');
+h+=pl(-11)+pl(189);[56,64,72].forEach(r=>{h+=L(X(r),Y(188),X(r),Y(102),'water',2.5,'stroke-dasharray="3 7"')});
+const c=U(-14,0),ro=(a,b)=>`<path d="M${X(c[0])} ${Y(c[1])}Q${X((c[0]+a)/2)} ${Y((c[1]+b)/2)+14} ${X(a)} ${Y(b)}" fill="none" stroke="${V('bg')}" stroke-width="2.5"/>`;
+h+=ro(60,86)+ro(52,62)+ro(76,52)+ro(40,40)+`<rect x="${X(c[0])-36}" y="${Y(c[1])-36}" width="72" height="72" transform="rotate(45 ${X(c[0])} ${Y(c[1])})" fill="${V('mut')}" fill-opacity=".75"/>`;
+const s=U(3,0);h+=leaf(X(s[0]),Y(s[1]),4,42);
+h+=T(X(88),Y(186),'Plato con geotextil')+L(X(87),Y(187),X(80),Y(192),'mut',1)+T(X(55),Y(203),'Agua','middle','w')+T(X(98),Y(28),'Coco y perlita 70:30')+L(X(97),Y(30),X(70),Y(32),'mut',1)+T(X(136),Y(92),'Aro impreso','start','w')+L(X(135),Y(93),X(130),Y(92),'mut',1)+T(X(124),Y(58),'Canastilla')+T(X(124),Y(58)+18,'comercial')+L(X(123),Y(60),X(96),Y(84),'mut',1)+T(X(0),Y(210),'Mástil')+T(X(88),Y(5),'Pared')+L(X(87),Y(6),X(85),Y(10),'mut',1);
+$('cup').innerHTML=h}
+let api=null;
+const calc=()=>{const m=+$('m').value,t=+$('t').value,N=+$('n').value,n=m*t*N;$('mo').value=m;$('to').value=t;
+const c=$('r').value=='c',F=[['Plantas',n],['Caudal',c?nf(t)+' L/min':nf(n/30,2)+' L/min'],['Consumo al día',nf(n*.3)+' a '+nf(n*.75)+' L'],['Agua que circula al día',c?nf(n*3)+' L':'igual al riego'],['Sustrato, máximo',nf(m*t*4.08)+' L'],['Filamento PETG',nf(t*(m*{3:.412,4:.42,6:.42}[N]+(c?(m-1)*.128:0)+.543+m*N*.009+{3:.274,4:.276,6:.279}[N]),2)+' kg'],['Sustrato por planta, máximo',nf(4.08/N,2)+' L'],['Separación entre plantas','≈ '+{3:26,4:23,6:16}[N]+' cm'],['Altura de torre',Math.round(30+m*20)+' cm'],['Emisores',c?t+' entrada(s) arriba':n+' goteros']];
+$('fig').innerHTML=F.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('');
+$('warn').textContent=n>12?(n>48?'Por encima de 48 plantas, divide en zonas y comprueba la bomba con su curva real.':'Amplía depósito, caja de drenaje y batería en proporción antes de añadir plantas.')+(m>5?' Con 6 módulos, la planta superior queda cerca del techo; mide antes.':''):m>5?'Con 6 módulos, la planta superior queda cerca del techo; mide antes.':'';
+plan(t);if(api)api()};
+['m','t','x','r','n'].forEach(i=>$(i).oninput=calc);calc();
+fetch('mallas.json').then(r=>r.json()).then(J=>{
+const box=$('v'),re=new THREE.WebGLRenderer({antialias:true,alpha:true});re.setPixelRatio(Math.min(devicePixelRatio,2));box.appendChild(re.domElement);
+const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(32,1,10,20000);sc.add(new THREE.HemisphereLight(0xffffff,0x56705e,.85));const sun=new THREE.DirectionalLight(0xffffff,.6);sun.position.set(900,1500,1200);sc.add(sun);
+const G={};J.forEach(o=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(o.v.map(a=>a/10),3));g.setIndex(o.f);const q=g.toNonIndexed();q.computeVertexNormals();q.rotateX(-Math.PI/2);G[o.n]=q});
+const mat=c=>new THREE.MeshLambertMaterial({color:c}),M={p:mat(0xf1f3ee),b:mat(0x8b9a90),l:mat(0x3aa655),w:mat(0x1f7fe0),d:mat(0xc9621f),s:mat(0x6b4a30),k:mat(0x30363a)};
+const cy=(r,h,ma)=>new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,24),ma),lg=new THREE.SphereGeometry(1,10,8);
+const tube=(P,r,ma)=>new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(P.map(p=>new THREE.Vector3(...p))),24,r,8),ma);
+const RM={3:[108,112],4:[108,112],6:[104,108]};let root=null,yaw=.5;
+const build=()=>{if(root){sc.remove(root);root.traverse(o=>{if(o.geometry&&!Object.values(G).includes(o.geometry)&&o.geometry!==lg)o.geometry.dispose()})}root=new THREE.Group();
+const m=+$('m').value,t=+$('t').value,e=+$('x').value*1.6,CC=$('r').value=='c',N=+$('n').value,ro2=Math.PI/N;
+for(let k=0;k<t;k++){const g=new THREE.Group();const c=t>1?[(k%2?1:-1)*600,(Math.floor(k/2)-(Math.ceil(t/2)-1)/2)*800]:[0,0];g.position.set(c[0],0,c[1]);
+const bl=new THREE.Mesh(new THREE.BoxGeometry(400,200,200),M.b);bl.position.y=100;g.add(bl);
+const b=new THREE.Mesh(G.base,M.p);b.position.y=200;b.rotation.y=Math.PI;g.add(b);
+const top=260+m*200+e*(m+1),ms=cy(16,top+60,M.b);ms.position.y=(top+60)/2;g.add(ms);
+for(let i=0;i<m;i++){const z=260+i*200+e*(i+1),o=new THREE.Mesh(G['modulo'+N],M.p);o.position.y=z-12;o.rotation.y=i%2*ro2;g.add(o);if(CC&&i){const q=new THREE.Mesh(G['plato'+N],M.w);q.position.y=z-e*.55;q.rotation.y=i%2*ro2;g.add(q)}
+for(let j=0;j<N;j++){const a=i%2*ro2-j*2*Math.PI/N,ca=Math.cos(a),sa=-Math.sin(a),r=RM[N][0],y=z+RM[N][1];
+const ex=e*.45,br=N>5?21:23.5,qg=new THREE.Group();qg.rotation.y=a;qg.position.y=z;const ho=new THREE.Group();ho.position.set(r+ex,y-z,0);ho.rotation.z=-Math.PI/4;const ar=cy(N>5?27:31,3,M.w);ar.position.y=1;ho.add(ar);const ce=new THREE.Mesh(new THREE.CylinderGeometry(br,15,50,20),M.k);ce.position.y=-22;ho.add(ce);const bo=cy(br+3,2,M.k);bo.position.y=4;ho.add(bo);const sb=cy(br-2,2,M.s);sb.position.y=5;ho.add(sb);qg.add(ho);g.add(qg);for(let q=0;q<7;q++){const f=new THREE.Mesh(lg,M.l),w=q*2*Math.PI/7,n=q?1:0;const z0={3:1.12,4:1,6:.7}[N];f.scale.set(34*z0,60*z0,15*z0);f.position.set((r+42+ex)*ca+Math.cos(w)*36*n*z0,y+58*z0+(n?0:20),(r+42+ex)*sa+Math.sin(w)*36*n*z0);f.rotation.set(Math.sin(w)*.6*n,-w,-Math.cos(w)*.6*n);g.add(f)}
+if(CC)continue;const ra=Math.PI/N/2,R0=190,dx=R0*Math.cos(ra),dz=R0*Math.sin(ra);let da=Math.atan2(sa,ca)-ra;while(da>Math.PI)da-=2*Math.PI;while(da<-Math.PI)da+=2*Math.PI;
+const P=[[dx,y+10,dz]];for(let s=1;s<=5;s++){const A=ra+da*s/6;P.push([148*Math.cos(A),y-4,138*Math.sin(A)])}P.push([(r+4)*ca,y+12,(r+4)*sa]);g.add(tube(P,3,M.w))}}
+const ra=Math.PI/N/2,rx=190*Math.cos(ra),rz=190*Math.sin(ra);
+if(CC)g.add(tube([[rx,40,rz],[rx,top*.5,rz],[rx,top+60,rz],[rx*.8,top+150+e,rz*.8],[60,top+150+e,20],[55,top+40+e,0]],9,M.w));else{const ri=cy(9,top-80,M.w);ri.position.set(rx,220+(top-80)/2,rz);g.add(ri)}
+const cu=new THREE.Mesh(G['cubeta'+N],M.p);cu.position.y=top-12+e*.4;g.add(cu);
+const tp=new THREE.Mesh(G.tapa,M.p);tp.rotation.x=Math.PI;tp.position.y=top+43+e;g.add(tp);
+if(CC){g.add(tube([[-112,214,0],[-200,212,0],[-250,205,0],[-255,160,0]],12,M.d));const cx=new THREE.Mesh(new THREE.BoxGeometry(400,170,600),M.w);cx.position.set(-410,85,0);g.add(cx);const pu=new THREE.Mesh(new THREE.BoxGeometry(160,110,110),M.b);pu.position.set(rx+60,55,rz+60);g.add(pu)}else{g.add(tube([[-112,214,0],[-190,212,0],[-250,200,0],[-255,100,0]],12,M.d));const cx=new THREE.Mesh(new THREE.BoxGeometry(200,100,250),M.d);cx.position.set(-320,50,0);g.add(cx)}root.add(g)}
+sc.add(root);const H=260+m*200+e*(m+2)+190,S=Math.max(H*1.35,t>2?2300:t>1?1750:0);const W=box.clientWidth,h=box.clientHeight;re.setSize(W,h);cam.aspect=W/h;const D=S/(2*Math.tan(.279))/Math.min(1,W/h)*1.06;cam.position.set(0,H*.42+D*.22,D);cam.lookAt(0,H*.42,0);cam.updateProjectionMatrix();draw()};
+const draw=()=>{root.rotation.y=yaw;re.render(sc,cam)};api=build;
+let x0=null;box.onpointerdown=e=>{x0=e.clientX;box.setPointerCapture(e.pointerId)};box.onpointermove=e=>{if(x0===null)return;yaw+=(e.clientX-x0)*.01;x0=e.clientX;draw()};box.onpointerup=box.onpointercancel=()=>{x0=null};
+const ro=new ResizeObserver(build);ro.observe(box);build();
+}).catch(e=>{const p=document.createElement('p');p.style.padding='16px';p.textContent='No se pudo cargar el modelo 3D en este navegador. Las figuras de abajo contienen el diseño.';$('v').appendChild(p)});
+}
+</script>

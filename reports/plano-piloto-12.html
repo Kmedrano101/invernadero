@@ -1,0 +1,248 @@
+<title>Plano Piloto 12 Plantas</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: shop drawing for the person building it
+   IDEA a workshop sheet: scaled views, dimensions, then the water route
+   PICTURE greenhouse section and plan, same scale logic, side by side
+   COLOUR white ground, leaf-dark ink, leaf green, water blue, drain rust
+   TYPE Barlow Condensed (sign lettering) + Barlow
+   LAYOUT laptop: section | plan under a short title; phone: stacked, drawings scroll inside their box */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1611);--ink:light-dark(#10261b,#e4f1e8);--mut:light-dark(#4a6355,#9fb8a9);--line:light-dark(#c5d6cb,#2c4436);--leaf:light-dark(#2c8a45,#5fc27a);--leaf2:light-dark(#dff1e3,#16301f);--water:light-dark(#0969c4,#5eb0ff);--drain:light-dark(#a8480f,#f0965a);--pipe:light-dark(#cfd6d2,#5c6a62);--soil:light-dark(#8a5a36,#8f6242)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,3vw,44px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin:auto}
+.tint{background:var(--leaf2)}
+h1,h2{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4vw,46px);font-weight:700}
+h2{font-size:28px;font-weight:700;margin-bottom:12px}
+p{margin:8px 0;max-width:70ch}
+#iso{display:block;width:100%;height:auto;touch-action:pan-y;cursor:grab;background:var(--leaf2);margin-top:14px}
+#iso text{font-size:17px}
+@media(max-width:640px){#iso text{font-size:30px}}
+.ctl{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:8px}
+.ctl label{min-height:44px;display:flex;align-items:center;gap:8px}
+.ctl input[type=range]{flex:1 1 180px;max-width:420px;accent-color:var(--leaf);min-height:44px}
+.ctl input[type=checkbox]{width:20px;height:20px;accent-color:var(--leaf)}
+.two{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:end}
+figure{margin:0}
+figcaption{color:var(--mut);font-size:15px;margin-top:6px;max-width:70ch}
+.scroll{overflow-x:auto}
+.scroll svg{display:block;width:100%;height:auto;min-width:var(--mw,460px)}
+svg text{font:500 14px Barlow,sans-serif;fill:var(--ink)}
+svg .d{fill:var(--mut)}
+svg .w{fill:var(--water)}
+svg .r{fill:var(--drain)}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:7px 10px 7px 0;border-bottom:1px solid var(--line);vertical-align:top}
+ol{padding-left:22px;margin:0}
+li{margin-bottom:8px}
+.flow{stroke-dasharray:8 7;animation:f 1.2s linear infinite}
+@keyframes f{to{stroke-dashoffset:-15}}
+@media(prefers-reduced-motion:reduce){.flow{animation:none}}
+@media(max-width:640px){.two{grid-template-columns:minmax(0,1fr)}th,td{font-size:14px}}
+</style>
+<div class="band"><div class="in">
+<h1>Doce plantas en tres niveles, riego directo a cada raíz</h1>
+<p>Invernadero de 220 × 310 cm. Vistas a escala, cotas en centímetros. La posición de los equipos y el bastidor son una propuesta sin probar; se suponen medidas interiores y puerta centrada.</p>
+<figure><svg id="iso" viewBox="0 0 1000 560" role="img" aria-label="Vista tridimensional del invernadero con la escalinata, el riego y el depósito"></svg>
+<div class="ctl"><label for="yaw">Girar</label><input id="yaw" type="range" min="-70" max="70" value="-52"><label for="cov"><input id="cov" type="checkbox" checked> Cubierta</label></div></figure>
+</div></div>
+<div class="band"><div class="in">
+<h2>Sección y planta con cotas</h2>
+<div class="two" style="margin-top:18px">
+<figure><div class="scroll"><svg id="sec" viewBox="0 0 640 610" role="img" aria-label="Sección del invernadero con los tres niveles de tubo junto a la pared izquierda"></svg></div><figcaption>Sección vista desde la puerta. El nivel alto queda a 15 cm del techo con plantas de 30 cm.</figcaption></figure>
+<figure><div class="scroll"><svg id="plan" viewBox="0 0 500 610" role="img" aria-label="Planta del invernadero con tubos, depósito, batería y pasillo"></svg></div><figcaption>Planta. Riego, drenaje y depósito comparten el lado del fondo.</figcaption></figure>
+</div></div></div>
+
+<div class="band tint"><div class="in">
+<h2>El agua entra por el fondo y el drenaje sale por el mismo extremo</h2>
+<figure><div class="scroll" style="--mw:640px"><svg id="side" viewBox="0 0 860 530" role="img" aria-label="Alzado lateral con tubos, líneas de riego, colector y depósito"></svg></div><figcaption>Alzado desde el pasillo. Los tubos caen 13 mm por metro hacia el colector (pendiente no apreciable a esta escala). Cada lateral tiene llave a la entrada y purga al final.</figcaption></figure>
+</div></div>
+
+<div class="band"><div class="in two" style="align-items:start">
+<figure><h2>Un gotero por planta, fuera del tubo</h2><div class="scroll"><svg id="det" viewBox="0 0 560 430" role="img" aria-label="Corte del tubo con sustrato, planta, estaca y gotero exterior"></svg></div><figcaption>Corte del tubo DN110. Si se obstruye un gotero, se cambia sin tocar las raíces.</figcaption></figure>
+<figure><h2>Cuatro agujeros por tubo</h2><div class="scroll"><svg id="hole" viewBox="0 0 560 250" role="img" aria-label="Tubo de un metro con agujeros a 12,5, 37,5, 62,5 y 87,5 centímetros"></svg></div><figcaption>Vista superior. Agujeros de 50 mm con corona. Salida en el punto más bajo del extremo del fondo.</figcaption>
+<h2 style="margin-top:28px">Bastidor: lista de corte</h2>
+<div class="scroll"><table><thead><tr><th>Pieza</th><th>Uds.</th><th>Largo</th></tr></thead><tbody>
+<tr><td>Poste N3, N2, N1</td><td>2 de cada</td><td>92, 62 y 32 cm</td></tr>
+<tr><td>Base transversal</td><td>2</td><td>60 cm</td></tr>
+<tr><td>Largueros</td><td>4</td><td>60 cm</td></tr>
+<tr><td>Diagonales traseras</td><td>2</td><td>100 cm</td></tr>
+<tr><td>Diagonales laterales</td><td>2</td><td>72 cm</td></tr>
+<tr><td><strong>Total con 10 % de margen</strong></td><td></td><td><strong>≈ 12 m</strong></td></tr>
+</tbody></table></div>
+<p>Los postes suponen abrazaderas de unos 2 cm de alto: comprueba las tuyas antes de cortar. Los del extremo del fondo van 8 mm más cortos para dar la caída.</p></figure>
+</div></div>
+
+<div class="band tint"><div class="in">
+<h2>La bomba da hasta 8 bar: el alivio y el regulador protegen los goteros</h2>
+<figure><div class="scroll" style="--mw:760px"><svg id="hyd" viewBox="0 0 980 460" role="img" aria-label="Circuito: depósito, prefiltro, bomba, alivio, antirretorno, filtro, regulador, manómetro, válvula, caudalímetro y tres niveles"></svg></div><figcaption>Azul continuo: presión. Azul discontinuo: exceso que vuelve al depósito. Óxido: drenaje, que se mide y no se recircula.</figcaption></figure>
+<p><strong>Eléctrico:</strong> panel → regulador de 30 A → batería de 12 V → fusible general 10 A → fusible de bomba 7,5 A → relé o MOSFET de 15 A → bomba. No conectes el panel hasta leer su Voc y la tensión máxima del regulador.</p>
+</div></div>
+
+<div class="band"><div class="in two" style="align-items:start">
+<div><h2>Orden de montaje</h2><ol>
+<li>Marca en el suelo la franja de 70 cm y arma el bastidor.</li>
+<li><strong>Ánclalo al suelo</strong> por cuatro puntos: con ~30 kg, vuelca con un empujón.</li>
+<li>Corta la barra de 3 m en tres tubos, taladra, desbarba, lava y deja en remojo.</li>
+<li>Coloca dos abrazaderas por tubo (a 20 y 80 cm) y comprueba la caída de 13 mm.</li>
+<li>Monta salidas, colector y caja de drenaje; prueba con agua.</li>
+<li>Monta bomba, alivio y regulador, y ajusta antes de conectar los goteros.</li>
+<li>Conecta laterales y goteros; afora cada uno: 333 mL en 10 min.</li>
+<li>Llena con sustrato, mide el drenaje y planta en marzo.</li>
+</ol></div>
+<div><h2>Material de riego y tubo</h2><div class="scroll"><table><tbody>
+<tr><td>Tubo PVC-U DN110 compacto, 3 m</td><td>1</td></tr>
+<tr><td>Tapones / salidas / abrazaderas</td><td>6 / 3 / 6</td></tr>
+<tr><td>Goteros 2 L/h autocompensantes antidrenantes</td><td>12 + 2</td></tr>
+<tr><td>Microtubo, ~25 cm por planta</td><td>3 m</td></tr>
+<tr><td>Estacas</td><td>12</td></tr>
+<tr><td>PE16</td><td>~6 m</td></tr>
+<tr><td>Llaves de lateral / finales con purga</td><td>3 / 3</td></tr>
+<tr><td>Ventosa, 15 cm sobre el gotero más alto</td><td>1</td></tr>
+<tr><td>Alivio ~2 bar, antirretorno, filtro 120 mesh, regulador 1,5 bar, manómetro</td><td>1 de cada</td></tr>
+<tr><td>Válvula NC 12 V y caudalímetro</td><td>1 de cada</td></tr>
+<tr><td>Depósito 30 L opaco / caja de drenaje 10 L / cubeta ≥30 L</td><td>1 de cada</td></tr>
+<tr><td>Coco y perlita 70:30</td><td>25 L</td></tr>
+</tbody></table></div></div>
+</div></div>
+<script>
+{
+const V=n=>`var(--${n})`;
+const L=(x1,y1,x2,y2,c='ink',w=1.5,x='')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${V(c)}" stroke-width="${w}" ${x}/>`;
+const R=(x,y,w,h,f,s='ink',x2='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" stroke="${V(s)}" stroke-width="1.5" ${x2}/>`;
+const T=(x,y,t,a='start',c='')=>`<text x="${x}" y="${y}" text-anchor="${a}" class="${c}">${t}</text>`;
+const P=(d,c='ink',w=1.5,x='')=>`<path d="${d}" fill="none" stroke="${V(c)}" stroke-width="${w}" ${x}/>`;
+const hd=(x1,x2,y,t)=>L(x1,y,x2,y,'mut',1)+L(x1,y-5,x1,y+5,'mut',1)+L(x2,y-5,x2,y+5,'mut',1)+T((x1+x2)/2,y-6,t,'middle','d');
+const vd=(x,y1,y2,t,s=1)=>L(x,y1,x,y2,'mut',1)+L(x-5,y1,x+5,y1,'mut',1)+L(x-5,y2,x+5,y2,'mut',1)+T(x+8*s,(y1+y2)/2+5,t,s>0?'start':'end','d');
+const leaf=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})" fill="${V('leaf')}"><path d="M0 0C-9-4-16-16-13-28C-4-22 0-10 0 0Z"/><path d="M0 0C9-4 16-16 13-28C4-22 0-10 0 0Z"/><path d="M0 0C-6-12-5-24 0-34C5-24 6-12 0 0Z"/></g>`;
+const set=(i,h)=>document.getElementById(i).innerHTML=h;
+const TU=[['N3',.15,1],['N2',.35,.7],['N1',.55,.4]];
+
+/* 3D */
+{const s=document.getElementById('iso'),yaw=document.getElementById('yaw'),cov=document.getElementById('cov');
+const draw=()=>{const a=yaw.value*Math.PI/180,e=.42,k=148,ca=Math.cos(a),sa=Math.sin(a);
+const Q=(x,y,z)=>{const X=x-1.1,Y=y-1.55,u=X*ca-Y*sa,v=X*sa+Y*ca;return[500+u*k,395-v*Math.sin(e)*k-z*Math.cos(e)*k,v]};
+const it=[],add=(d,h)=>it.push([d,h]),pt=q=>q[0].toFixed(1)+','+q[1].toFixed(1);
+const ln=(A,B,c,w,x='')=>{const p=Q(...A),q=Q(...B);add((p[2]+q[2])/2,`<line x1="${p[0]}" y1="${p[1]}" x2="${q[0]}" y2="${q[1]}" stroke="${V(c)}" stroke-width="${w}" stroke-linecap="round" ${x}/>`)};
+const poly=(P,c,o,d)=>{const q=P.map(p=>Q(...p));add(d??q.reduce((m,p)=>m+p[2],0)/q.length,`<polygon points="${q.map(pt).join(' ')}" fill="${V(c)}" fill-opacity="${o}" stroke="${V('ink')}" stroke-width="1"/>`)};
+const box=(x,y,z,w,d,h,c)=>{const b=[[x,y],[x+w,y],[x+w,y+d],[x,y+d]],m=Q(x+w/2,y+d/2,z)[2];
+b.map((p,i)=>[p,b[(i+1)%4]]).sort((m,n)=>Q((n[0][0]+n[1][0])/2,(n[0][1]+n[1][1])/2,0)[2]-Q((m[0][0]+m[1][0])/2,(m[0][1]+m[1][1])/2,0)[2]).forEach(([p,q],i)=>poly([[...p,z],[...q,z],[...q,z+h],[...p,z+h]],c,1,m-i*.0001));
+poly(b.map(p=>[...p,z+h]),c,1,m-.001)};
+poly([[0,0,0],[2.2,0,0],[2.2,3.1,0],[0,3.1,0]],'bg',.75,99);
+const G=y=>[[0,y,0],[0,y,1.4],[1.1,y,2.2],[2.2,y,1.4],[2.2,y,0]];
+[1.4,2].forEach(y=>{TU.forEach(([n,x,z])=>ln([x,y,0],[x,y,z-.05],'mut',6));ln([.1,y,.02],[.7,y,.02],'mut',6);ln([.15,y,.75],[.55,y,.15],'mut',3)});
+ln([.15,1.4,.9],[.15,2,.1],'mut',3);ln([.15,2,.9],[.15,1.4,.1],'mut',3);
+TU.forEach(([n,x,z])=>{
+const A=Q(x,1.2,z),B=Q(x,2.2,z),m=(A[2]+B[2])/2,l=(w,c)=>`<line x1="${A[0]}" y1="${A[1]}" x2="${B[0]}" y2="${B[1]}" stroke="${V(c)}" stroke-width="${w}" stroke-linecap="butt"/>`;
+add(m,l(23,'ink')+l(20,'pipe'));
+ln([x-.04,1.17,z+.1],[x-.04,2.31,z+.1],'water',3,'class="flow"');
+[.125,.375,.625,.875].forEach(p=>{const q=Q(x,1.2+p,z+.055);add(q[2]-.15,leaf(q[0],q[1]+4,1.25))});
+ln([x,2.22,z-.04],[x,2.22,.1],'drain',5);ln([x-.04,2.31,z+.1],[.1,2.31,z+.1],'water',4)});
+ln([.1,2.31,.25],[.1,2.31,1.3],'water',5);ln([.1,2.31,.5],[.6,2.6,.5],'water',5,'class="flow"');ln([.6,2.6,.5],[.6,2.75,.3],'water',5);
+box(.1,2.12,0,.5,.2,.1,'drain');
+box(.12,2.5,0,.32,.36,.42,'water');box(.5,2.62,.2,.16,.22,.16,'pipe');box(1.75,2.8,.35,.38,.24,.3,'pipe');
+if(cov.checked){const F=(P)=>P.forEach((p,i)=>i&&ln(P[i-1],p,'ink',2.5));F(G(0));F(G(3.1));
+[[0,0],[0,1.4],[1.1,2.2],[2.2,1.4],[2.2,0]].forEach(([x,z])=>ln([x,0,z],[x,3.1,z],'ink',2));
+poly([[0,0,1.4],[1.1,0,2.2],[1.1,3.1,2.2],[0,3.1,1.4]],'leaf',.07,-98);poly([[2.2,0,1.4],[1.1,0,2.2],[1.1,3.1,2.2],[2.2,3.1,1.4]],'leaf',.07,-99)}
+it.sort((m,n)=>n[0]-m[0]);
+const lab=(p,t,dx,dy)=>{const q=Q(...p);return `<line x1="${q[0]}" y1="${q[1]}" x2="${q[0]+dx}" y2="${q[1]+dy}" stroke="${V('ink')}" stroke-width="1"/><text x="${q[0]+dx}" y="${q[1]+dy-5}" text-anchor="middle" style="paint-order:stroke;stroke:var(--leaf2);stroke-width:5px">${t}</text>`};
+s.innerHTML=it.map(i=>i[1]).join('')+lab([.55,1.2,.4],'12 plantas',-90,90)+lab([.28,2.7,.42],'Depósito 30 L',120,-70)+lab([1.94,2.92,.65],'Batería',30,-60)};
+yaw.oninput=draw;cov.onchange=draw;let x0=null;
+s.onpointerdown=e=>{x0=e.clientX;s.setPointerCapture(e.pointerId)};
+s.onpointermove=e=>{if(x0===null)return;yaw.value=+yaw.value+(e.clientX-x0)*.3;x0=e.clientX;draw()};
+s.onpointerup=s.onpointercancel=()=>{x0=null};draw()}
+
+/* sección */
+{const k=225,X=x=>70+x*k,Y=z=>555-z*k;let h='';
+h+=`<path d="M${X(0)} ${Y(0)}V${Y(1.4)}L${X(1.1)} ${Y(2.2)}L${X(2.2)} ${Y(1.4)}V${Y(0)}Z" fill="${V('leaf2')}" stroke="${V('ink')}" stroke-width="3"/>`;
+TU.forEach(([n,x,z])=>{h+=L(X(x),Y(0),X(x),Y(z-.055),'mut',5)});
+h+=L(X(.1),Y(.02),X(.7),Y(.02),'mut',6);
+h+=L(X(.15),Y(.75),X(.55),Y(.15),'mut',2);
+TU.forEach(([n,x,z])=>{h+=`<circle cx="${X(x)}" cy="${Y(z)}" r="${.055*k}" fill="${V('pipe')}" stroke="${V('ink')}" stroke-width="2"/>`+leaf(X(x),Y(z+.045),1.75);
+h+=L(X(x)+13,Y(z),X(.82),Y(z),'mut',1,'stroke-dasharray="3 4"')+T(X(.84),Y(z)+5,`${n}, eje a ${Math.round(z*100)}`)});
+h+=hd(X(0),X(.7),Y(0)+22,'70')+hd(X(.7),X(2.2),Y(0)+22,'150 libres')+hd(X(0),X(2.2),Y(0)+46,'220');
+h+=vd(X(0)-24,Y(0),Y(1.4),'140',-1).replace(/text-anchor="end"/,'text-anchor="end"');
+h+=vd(X(2.2)+14,Y(0),Y(2.2),'220')+L(X(1.1),Y(2.2),X(2.2)+14,Y(2.2),'mut',1,'stroke-dasharray="3 4"');
+h+=T(X(1.6),Y(.2),'Pasillo','middle');
+set('sec',h)}
+
+/* planta */
+{const k=165,X=x=>50+x*k,Y=y=>565-y*k;let h='';
+h+=R(X(0),Y(3.1),2.2*k,3.1*k,V('leaf2'),'ink','style="stroke-width:3"');
+h+=L(X(.75),Y(0),X(1.45),Y(0),'bg',6)+T(X(1.1),Y(0)+20,'Puerta','middle');
+TU.forEach(([n,x])=>{h+=R(X(x-.055),Y(2.2),.11*k,k,V('pipe'));[.125,.375,.625,.875].forEach(p=>{h+=`<circle cx="${X(x)}" cy="${Y(1.2+p)}" r="11" fill="${V('leaf')}"/>`});h+=T(X(x),Y(1.2)+18,n,'middle')});
+h+=R(X(.09),Y(2.3),.52*k,.07*k,V('drain'),'drain')+T(X(.68),Y(2.24),'Colector',undefined,'r');
+h+=R(X(.06),Y(3.04),.66*k,.6*k,'none','drain','stroke-dasharray="5 4"')+R(X(.12),Y(2.98),.32*k,.32*k,V('water'))+T(X(.78),Y(2.9),'Depósito 30 L,')+T(X(.78),Y(2.9)+17,'bomba y cubeta');
+h+=R(X(.5),Y(2.92),.16*k,.22*k,V('pipe'));
+h+=R(X(1.75),Y(3.04),.38*k,.24*k,V('bg'))+T(X(1.94),Y(2.68),'Batería','middle')+T(X(1.94),Y(2.68)+17,'y cuadro','middle');
+h+=P(`M${X(.58)} ${Y(2.7)}V${Y(2.34)}H${X(.15)}`,'water',3,'class="flow"');
+h+=T(X(1.4),Y(1.6),'Pasillo','middle');
+h+=hd(X(0),X(2.2),Y(3.1)-14,'220')+vd(X(2.2)+12,Y(0),Y(3.1),'310')+vd(X(.72),Y(1.2),Y(2.2),'100');
+set('plan',h)}
+
+/* alzado */
+{const k=300,X=y=>60+(y-.9)*k,Y=z=>480-z*k;let h='';
+h+=L(X(.9),Y(0),X(3.1),Y(0),'ink',3)+L(X(3.1),Y(0),X(3.1),Y(1.4),'ink',3);
+[1.4,2.0].forEach(y=>h+=L(X(y),Y(0),X(y),Y(.945),'mut',7));
+h+=L(X(1.4),Y(.9),X(2),Y(.1),'mut',2)+L(X(2),Y(.9),X(1.4),Y(.1),'mut',2);
+h+=P(`M${X(2.31)} ${Y(1.3)}V${Y(.3)}`,'water',4)+`<circle cx="${X(2.31)}" cy="${Y(1.3)}" r="7" fill="${V('water')}"/>`+T(X(2.31)+14,Y(1.3)+5,'Ventosa a 130','start','w');
+h+=P(`M${X(2.25)} ${Y(.95)}V${Y(.1)}`,"drain",7);
+TU.forEach(([n,x,z])=>{
+h+=R(X(1.2),Y(z+.055),k,.11*k,V('pipe'));
+[.125,.375,.625,.875].forEach(p=>{const u=X(1.2+p);h+=leaf(u,Y(z+.05),1.25)+`<rect x="${u-25}" y="${Y(z+.1)-6}" width="11" height="11" fill="${V('water')}"/>`+P(`M${u-19} ${Y(z+.1)+4}Q${u-15} ${Y(z+.06)+4} ${u-5} ${Y(z+.045)}`,'water',2)});
+h+=P(`M${X(2.31)} ${Y(z+.1)}H${X(1.17)}`,'water',2.5,'class="flow"')+`<circle cx="${X(2.235)}" cy="${Y(z+.1)}" r="5" fill="${V('bg')}" stroke="${V('water')}" stroke-width="2"/>`;
+h+=L(X(2.2),Y(z-.045),X(2.25),Y(z-.045),'drain',5)+T(X(1.2)-12,Y(z)+5,n,'end')});
+h+=T(X(1.17)-4,Y(1.1)-8,'Purga','end','w')+T(X(2.235),Y(1.1)-12,'Llave','middle','w');
+h+=R(X(2.15),Y(.1),.24*k,.1*k,V('bg'),'drain')+T(X(2.27),Y(.05)+5,'Caja 10 L','middle','r');
+h+=R(X(2.43),Y(.1),.63*k,.1*k,'none','drain')+R(X(2.47),Y(.43),.3*k,.4*k,V('water'))+`<text x="${X(2.62)}" y="${Y(.2)}" text-anchor="middle" style="fill:var(--bg)">30 L</text>`;
+h+=L(X(2.77),Y(.28),X(2.83),Y(.28),'water',4);h+=R(X(2.83),Y(.36),.18*k,.16*k,V('pipe'))+T(X(2.92),Y(.4),'Bomba','middle');
+h+=P(`M${X(2.92)} ${Y(.5)}V${Y(.62)}H${X(2.31)}`,'water',4,'class="flow"')+R(X(2.48),Y(.7),.36*k,.16*k,V('bg'),'water')+T(X(2.66),Y(.6),'Filtros, válvula','middle','w');
+h+=hd(X(1.2),X(2.2),Y(0)+26,'100')+hd(X(1.4),X(2),Y(0)-8,'60')+vd(X(1.2)-52,Y(0),Y(1),'100',-1)+vd(X(1.2)-14,Y(0),Y(.4),'40',-1);
+set('side',h)}
+
+/* detalle */
+{const cx=250,cy=250,r=120;let h=`<defs><clipPath id="c"><circle cx="${cx}" cy="${cy}" r="${r-5}"/></clipPath></defs>`;
+h+=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="${V('bg')}" stroke="${V('pipe')}" stroke-width="12"/>`;
+h+=`<rect x="100" y="${cy+r-5-191}" width="300" height="220" fill="${V('soil')}" clip-path="url(#c)"/>`;
+h+=R(cx-56,cy-r-9,112,18,V('bg'),'bg');
+h+=P(`M${cx} 178C${cx-8} 225 ${cx-40} 250 ${cx-55} 290M${cx} 178C${cx+5} 230 ${cx+8} 270 ${cx} 320M${cx} 178C${cx+10} 225 ${cx+45} 245 ${cx+60} 285`,'bg',3);
+h+=leaf(cx,176,3.4);
+h+=`<circle cx="95" cy="110" r="13" fill="${V('bg')}" stroke="${V('water')}" stroke-width="5"/>`+R(106,102,24,16,V('water'),'water')+P(`M130 110C185 108 200 130 212 168`,'water',4)+L(212,166,212,215,'water',5);
+h+=`<path d="M212 220q-6 12 0 18q6-6 0-18Z" fill="${V('water')}"/>`;
+h+=L(cx,cy+r-6,cx,400,'drain',12)+T(cx+14,398,'Salida al colector','start','r');
+h+=T(20,82,'Lateral PE16 y gotero','start','w')+T(60,150,'Microtubo','start','w')+T(120,206,'Estaca','end','w');
+h+=T(392,215,'Coco y perlita')+T(392,233,'70:30, 85 mm')+L(345,225,386,218,'mut',1);
+h+=T(392,290,'PVC-U DN110')+L(366,275,388,285,'mut',1)+L(124,202,207,202,'mut',1);
+h+=hd(cx-50,cx+50,30,'Agujero 50 mm');
+set('det',h)}
+
+/* agujeros */
+{const k=460,X=x=>50+x*k;let h=R(X(0),70,k,52,V('pipe'));
+let a=0;[.125,.375,.625,.875].forEach(p=>{h+=`<circle cx="${X(p)}" cy="96" r="13" fill="${V('bg')}" stroke="${V('ink')}" stroke-width="2"/>`});
+[0,.125,.375,.625,.875,1].forEach((p,i,A)=>{if(i)h+=hd(X(A[i-1]),X(p),160,i==1||i==5?'12,5':'25')});
+h+=hd(X(0),X(1),200,'100')+T(X(0),50,'Puerta: purga de riego','start','w')+T(X(1),50,'Fondo: salida','end','r')+`<circle cx="${X(1)-10}" cy="96" r="7" fill="${V('drain')}"/>`;
+set('hole',h)}
+
+/* circuito */
+{const w=124,hh=48,B=(x,y,t,c='ink')=>R(x-w/2,y-hh/2,w,hh,V('bg'),c,'rx="4"')+T(x,y+5,t,'middle');
+let h='<defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8Z" fill="var(--water)"/></marker></defs>';
+const A=(d,x='')=>P(d,'water',3,`marker-end="url(#a)" ${x}`);
+const xs=[85,247,409,571,733,895],a=['Depósito 30 L','Prefiltro','Bomba 12 V','T de alivio','Antirretorno','Filtro 120 mesh'];
+xs.forEach((x,i)=>{if(i)h+=A(`M${xs[i-1]+w/2} 130H${x-w/2-2}`)});
+h+=A(`M571 106V48H85V104`,'class="flow"')+T(330,40,'Exceso al depósito, abre a ~2 bar','middle','w');
+h+=A('M895 154V254');
+const b=['Regulador 1,5 bar','Manómetro','Válvula NC','Caudalímetro'],bx=[895,733,571,409];
+bx.forEach((x,i)=>{if(i)h+=A(`M${bx[i-1]-w/2} 280H${x+w/2+2}`)});
+xs.forEach((x,i)=>h+=B(x,130,a[i]));bx.forEach((x,i)=>h+=B(x,280,b[i]));
+h+=P('M347 280H300M300 215V345','water',3);
+[['N3',215],['N2',280],['N1',345]].forEach(([n,y])=>{h+=P(`M300 ${y}H70`,'water',3);[95,145,195,245].forEach(x=>h+=`<rect x="${x-6}" y="${y-6}" width="12" height="12" fill="${V('water')}"/>`+leaf(x,y+34,.6));h+=T(60,y+5,n,'end')});
+h+=P('M170 390V412H350','drain',4)+R(352,390,150,44,V('bg'),'drain','rx="4"')+T(427,417,'Caja drenaje 10 L','middle','r')+T(60,417,'Drenaje','start','r');
+h+=T(640,345,'0,40 L/min para los 12 goteros','middle','w');
+set('hyd',h)}
+}
+</script>
