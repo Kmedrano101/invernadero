@@ -1,0 +1,176 @@
+<meta charset="utf-8">
+<title>Xilema Torre Impresa</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: third sheet of the pilot set
+   IDEA a plant stem seen by an engineer: private vessels, buds that come off
+   PICTURE live 3D of the real STL with the twelve water routes drawn inside
+   COLOUR leaf green fields, water blue, drain rust, as in the sister sheets
+   TYPE Barlow Condensed + Barlow
+   LAYOUT 3D left, controls and figures right; phone: 3D then controls */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1611);--ink:light-dark(#10261b,#e4f1e8);--mut:light-dark(#4a6355,#9fb8a9);--line:light-dark(#c5d6cb,#2c4436);--leaf:light-dark(#2c8a45,#5fc27a);--leaf2:light-dark(#dff1e3,#16301f);--water:light-dark(#0969c4,#5eb0ff);--drain:light-dark(#a8480f,#f0965a);--pipe:light-dark(#cfd6d2,#5c6a62);--soil:light-dark(#b58560,#8f6242)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,3vw,44px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1240px;margin:auto}
+.tint{background:var(--leaf2)}
+h1,h2{font-family:"Barlow Condensed",Barlow,sans-serif;line-height:1.08;margin:0 0 10px;text-wrap:balance}
+h1{font-size:clamp(32px,4vw,46px)}
+h2{font-size:28px}
+p{margin:8px 0;max-width:70ch}
+.hero{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(250px,1fr);gap:28px;margin-top:14px}
+#v{height:660px;background:var(--leaf2);cursor:grab;touch-action:pan-y}
+#v canvas{display:block}
+.ctl label{display:flex;justify-content:space-between;font-weight:600}
+.ctl input[type=range]{width:100%;min-height:40px;accent-color:var(--leaf)}
+.ctl .chk{justify-content:flex-start;gap:10px;align-items:center;min-height:44px}
+.chk input{width:20px;height:20px;accent-color:var(--leaf)}
+dl{display:grid;grid-template-columns:1fr auto;margin:10px 0 0}
+dt,dd{margin:0;padding:6px 0;border-bottom:1px solid var(--line)}
+dd{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start}
+figure{margin:0}
+figcaption{color:var(--mut);font-size:15px;margin-top:6px}
+.scroll{overflow-x:auto}
+svg{display:block;width:100%;height:auto;max-height:640px}
+svg text{font:500 14px Barlow,sans-serif;fill:var(--ink)}
+svg .w{fill:var(--water)}
+svg .r{fill:var(--drain)}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+li{margin-bottom:7px}
+ol,ul{padding-left:22px;margin:0}
+@media(max-width:640px){.hero,.two{grid-template-columns:minmax(0,1fr)}#v{height:400px}table{font-size:14px}}
+</style>
+<div class="band"><div class="in">
+<h1>Xilema: cada planta tiene su propio conducto y su maceta extraíble</h1>
+<p>Doce plantas alrededor de un tallo de 12 vasos, con la boca inclinada 35° hacia fuera para crecer libres. Cada vaso riega por encima de su planta y drena por debajo. Todas las piezas caben en 25 × 25 × 25 cm. Comprobado en CAD, sin imprimir ni probar con agua.</p>
+<div class="hero"><div id="v" role="img" aria-label="Modelo 3D de la torre Xilema con los conductos de riego y drenaje"></div>
+<div class="ctl">
+<label for="m">Tallos <output id="mo"></output></label><input id="m" type="range" min="1" max="3" value="3">
+<label for="o">Extraer una maceta</label><input id="o" type="range" min="0" max="100" value="0">
+<label for="x">Separar piezas</label><input id="x" type="range" min="0" max="100" value="0">
+<label class="chk" for="c"><input id="c" type="checkbox" checked>Ver los conductos por dentro</label>
+<label class="chk" for="h"><input id="h" type="checkbox" checked>Plantas</label>
+<dl id="fig"></dl></div></div>
+</div></div>
+<div class="band tint"><div class="in two">
+<figure><h2>El mismo vaso riega arriba y drena abajo</h2><svg id="cut" viewBox="0 0 560 590" role="img" aria-label="Corte real de un tallo con su maceta"></svg><figcaption>Corte exacto de los STL. La cuchara intercepta el agua del vaso; el rebosadero la devuelve al mismo vaso, ya vacío. Sin maceta, el agua sigue hasta la base.</figcaption></figure>
+<figure><h2>Doce plantas, doce direcciones</h2><svg id="pl" viewBox="0 0 560 560" role="img" aria-label="Vista superior con las doce macetas en doce direcciones"></svg><figcaption>Vista superior. Cada tallo solo encaja girado 30° sobre el anterior. Ninguna planta queda justo debajo de otra.</figcaption></figure>
+</div></div>
+<div class="band"><div class="in two">
+<div><h2>Inclinar la boca libera la planta</h2><p>Antes, la maceta de arriba quedaba a unos 10 cm de la boca. Ahora la planta sale hacia fuera y solo una parte queda bajo otra maceta.</p><p><strong>Sustrato.</strong> La maceta se ensancha junto al tallo, donde no hay copa. Un litro permite lechuga y albahaca con riegos frecuentes, pero no elimina la restricción de raíz: en un metaanálisis, <a href="https://www.publish.csiro.au/FP/fp12049">duplicar la maceta dio un 43 % más de biomasa de media</a>. Fresa y tomate piden más.</p><p><strong>Aire en la raíz.</strong> El agua se queda en 15 mm, con 19 mm de aire bajo la rejilla. Aire medio del sustrato estimado: 12 % (mínimo del piloto, 10 %). Con la reserva anterior de 30 mm era un 8 %.</p><p>Agua utilizable: se suponen 22 % del sustrato más la reserva completa. Hay que medirla.</p><p>Copas simuladas como elipsoides en el nivel 1, el más tapado. La planta real se enderezará hacia la luz y recuperará parte de la sombra.</p></div>
+<div class="scroll"><table><thead><tr><th>Nivel 1</th><th>Boca horizontal</th><th>Diseño final, 35°</th></tr></thead><tbody>
+<tr><td>Sombra cenital, lechuga 25 × 20 cm</td><td>59 %</td><td><strong>33 %</strong></td></tr>
+<tr><td>Sombra cenital, albahaca 22 × 30 cm</td><td>63 %</td><td><strong>22 %</strong></td></tr>
+<tr><td>Copa que choca con macetas o tallo, lechuga</td><td>4,5 %</td><td><strong>0,3 %</strong></td></tr>
+<tr><td>Copa que choca con otras plantas, lechuga</td><td>13,1 %</td><td><strong>0 %</strong></td></tr>
+<tr><td>Sustrato por planta</td><td>0,87 L</td><td><strong>1,06 L</strong></td></tr>
+<tr><td>Agua utilizable por planta, estimada</td><td>≈ 0,41 L</td><td>≈ 0,41 L</td></tr>
+<tr><td>Autonomía a 0,6 L/día, estimada</td><td>≈ 0,7 días</td><td>≈ 0,7 días</td></tr></tbody></table></div>
+</div></div>
+<div class="band"><div class="in two" style="border-top:1px solid var(--line);padding-top:28px">
+<div><h2>Qué tiene de nuevo</h2><ul>
+<li><strong>Vaso privado.</strong> Riego en paralelo sin goteros: la planta baja no recibe el agua ya usada por la alta.</li>
+<li><strong>Maceta-cartucho.</strong> Sube 20 mm, tira y sale con su raíz. Se pesa, se trata o se cambia sin parar la torre.</li>
+<li><strong>Hueco que se cierra solo.</strong> Sin cuchara no hay desvío: el agua pasa de largo y vuelve al depósito.</li>
+<li><strong>Corona de 12 orificios.</strong> 2 mm bajo 30 mm de agua dan unos 87 mL/min cada uno. Sobre peanas, para que el sedimento quede abajo.</li>
+<li><strong>Fuente interior.</strong> El PE16 sube oculto por el tallo y brota en la corona; un rebosadero evita que se desborde.</li>
+<li><strong>Reserva pequeña y ventilada.</strong> 0,18 L bajo la rejilla, con respiraderos en ángulo y un pozo de sustrato que sube el agua.</li>
+<li><strong>Vaciado frontal.</strong> Un tapón con junta tórica de 7 × 2 mm deja la maceta sin reserva, por ejemplo en invierno.</li>
+<li><strong>Talones de apoyo.</strong> La maceta descansa en el tallo y descarga la cola de milano.</li>
+<li><strong>Doble rebose y mejillas.</strong> Si el desagüe se tapa, dos ranuras a 22 mm vierten al mismo canal; dos aletas contienen salpicaduras.</li>
+<li><strong>Diagnóstico por planta.</strong> Doce gotas visibles en la base: un vasito bajo cada una mide su EC y su drenaje.</li></ul></div>
+<div><h2>Frente a la torre anterior</h2><div class="scroll"><table><thead><tr><th>12 plantas</th><th>Torre en cascada</th><th>Xilema</th></tr></thead><tbody>
+<tr><td>Agua entre plantas</td><td>En serie</td><td><strong>En paralelo</strong></td></tr>
+<tr><td>Raíces</td><td>Columna común</td><td><strong>12 cepellones aislados</strong></td></tr>
+<tr><td>Quitar una planta</td><td>Desarmar o arrancar</td><td><strong>Sacar su maceta</strong></td></tr>
+<tr><td>Circulación al día</td><td>36 L</td><td>hasta 10,8 L</td></tr>
+<tr><td>Energía de bomba</td><td>~36 Wh</td><td><strong>~10 Wh</strong></td></tr>
+<tr><td>Direcciones distintas</td><td>8</td><td><strong>12</strong></td></tr>
+<tr><td>Separación entre copas</td><td>~23 cm</td><td><strong>~26 cm</strong></td></tr>
+<tr><td>Sustrato por planta</td><td><strong>≤ 1,02 L</strong></td><td>≈ 1,06 L + 0,18 L de reserva</td></tr>
+<tr><td>PETG macizo</td><td><strong>≈ 2,44 kg</strong></td><td>≈ 5,89 kg</td></tr>
+<tr><td>Piezas impresas</td><td><strong>21</strong></td><td>55, más 12 aros</td></tr>
+</tbody></table></div></div>
+</div></div>
+<div class="band tint"><div class="in two">
+<div><h2>Piezas</h2><div class="scroll"><table><thead><tr><th>Pieza</th><th>Uds.</th><th>Caja, mm</th><th>Masa</th></tr></thead><tbody>
+<tr><td>Tallo</td><td>3</td><td>114 × 114 × 243</td><td>534 g</td></tr>
+<tr><td>Maceta</td><td>12</td><td>156 × 174 × 153</td><td>222 g</td></tr>
+<tr><td>Rejilla con pozo</td><td>12</td><td>103 × 160 × 34</td><td>42 g</td></tr>
+<tr><td>Tapa de maceta</td><td>12</td><td>155 × 175 × 7</td><td>61 g</td></tr>
+<tr><td>Tapón de vaciado</td><td>12</td><td>16 × 29 × 20</td><td>3 g</td></tr>
+<tr><td>Base</td><td>1</td><td>160 × 132 × 58</td><td>217 g</td></tr>
+<tr><td>Corona</td><td>1</td><td>104 × 104 × 62</td><td>124 g</td></tr>
+<tr><td>Cubierta</td><td>1</td><td>108 × 108 × 8</td><td>28 g</td></tr>
+<tr><td>Pasador</td><td>1</td><td>4 × 4 × 18</td><td>&lt; 1 g</td></tr>
+</tbody></table></div><p>Masas en macizo, sin soportes. La tapa usa los mismos aros de 56 mm de la torre anterior y tus canastillas.</p></div>
+<div><h2>Antes de imprimir las doce</h2><ol>
+<li>Imprime el <strong>kit de pruebas</strong> por fases: ajustes (≈ 50 g), riego y primera planta con maceta reducida (≈ 300 g) y piezas reales (≈ 860 g).</li>
+<li>Comprueba holguras: 0,35 mm en la cola de milano y 0,4 mm en los encajes.</li>
+<li>Vierte 87 mL/min por un vaso y mide cuánto captura la cuchara. Objetivo: 95 %.</li>
+<li>Cuelga 4 kg de la maceta durante 48 h, a la temperatura máxima del invernadero.</li>
+<li>Repasa los 12 orificios con broca de 2 mm y afóralos: ±10 %.</li>
+<li>Usa coco y perlita gruesa <strong>60:40</strong>. Satura, drena 1 h y mide: aire ≥ 10 %. Mide también si el pozo sube el agua.</li>
+<li>Solo entonces imprime el resto.</li></ol>
+<h2 style="margin-top:24px">Riesgos que quedan</h2><ul>
+<li>El agua puede salpicar o escurrir por la ventana en vez de caer en la cuchara.</li>
+<li>Un error de 0,1 mm en el orificio cambia su caudal un 10 %.</li>
+<li>Las raíces pueden tapar el rebosadero; las macetas al sol se calientan más que una columna.</li>
+<li>Si recirculas, las aguas se mezclan en el depósito: el aislamiento sanitario es completo solo a drenaje perdido.</li>
+<li>Máximo 12 plantas por corona: para más, otra torre. La corona impresa es para 3 tallos; con 1 o 2 hay que recolocar la entrada del tubo.</li>
+<li>El bloque ha de ser hueco o taladrado: el mástil y el PE16 entran por debajo de la base.</li>
+<li><strong>Sin anclar, vuelca.</strong></li></ul></div></div></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),V=n=>`var(--${n})`,nf=(n,d=1)=>n.toLocaleString('es-ES',{minimumFractionDigits:d,maximumFractionDigits:d});
+const T=(x,y,t,a='start',c='')=>`<text x="${x}" y="${y}" text-anchor="${a}" class="${c}">${t}</text>`,L=(a,b,c,d,s='mut',w=1)=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${V(s)}" stroke-width="${w}"/>`;
+const PA=235,ZP=40;
+const calc=()=>{const m=+$('m').value;$('mo').value=m;const F=[['Plantas',4*m],['Caudal de la corona','≈ 1,04 L/min'],['Bombeo al día, en punta','≈ 10 min'],['Energía de bomba','≈ 10 Wh/día'],['Sustrato por planta','≈ 1,06 L'],['Reserva por planta','≈ 0,18 L'],['Filamento PETG',nf(m*(.534+4*.327)+.369,2)+' kg'],['Aire bajo la rejilla','19 mm'],['Inclinación de la boca','35°'],['Diámetro sin follaje','39 cm'],['Diámetro con lechuga de 25 cm','≈ 65 cm'],['Altura con bloque de 20 cm',Math.round((200+50+m*PA+64)/10)+' cm']];
+$('fig').innerHTML=F.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')};
+{const c=280,R=215,k=1.02,col=['leaf','water','drain'];let h='';
+for(let l=0;l<3;l++)for(let q=0;q<4;q++){const a=(30*l+90*q)*Math.PI/180,X=r=>c+r*k*Math.cos(a),Y=r=>c-r*k*Math.sin(a);h+=`<g transform="translate(${c} ${c}) rotate(${-(30*l+90*q)}) scale(${k})"><path d="M58 -30Q62 -86 120 -87Q160 -80 188 -36Q198 0 188 36Q160 80 120 87Q62 86 58 30Z" fill="${V(col[l])}" fill-opacity=".14" stroke="${V(col[l])}" stroke-width="2"/></g>`+T(X(232),Y(232)+5,l+1,'middle')}
+h+=`<circle cx="${c}" cy="${c}" r="${50*k}" fill="${V('bg')}" stroke="${V('ink')}" stroke-width="2"/>`;for(let i=0;i<12;i++){const a=i*Math.PI/6;h+=`<circle cx="${c+42*k*Math.cos(a)}" cy="${c+42*k*Math.sin(a)}" r="4.5" fill="${V('water')}"/>`}
+h+=`<circle cx="${c}" cy="${c}" r="17" fill="${V('pipe')}" stroke="${V('ink')}"/>`+T(8,548,'Números: nivel, del 1 (abajo) al 3');$('pl').innerHTML=h}
+fetch('seccion.json').then(r=>r.json()).then(S=>{const k=2.1,X=x=>70+x*k,Y=z=>555-z*k,P=(a,f,s)=>`<path d="${a.map(p=>'M'+p.map(([x,z])=>X(x).toFixed(1)+' '+Y(z).toFixed(1)).join('L')+'Z').join('')}" fill="${V(f)}" fill-rule="evenodd" stroke="${V(s)}" stroke-width="1"/>`;
+let h=`<polygon points="${[[64,76],[166,76],[183,98],[100,155],[64,155]].map(([x,z])=>X(x)+','+Y(z)).join(' ')}" fill="${V('soil')}"/><polygon points="${[[66,43],[158,43],[163,55],[66,55]].map(([x,z])=>X(x)+','+Y(z)).join(' ')}" fill="${V('water')}" fill-opacity=".3"/>`;
+const cl=a=>a.map(p=>p.filter(([x])=>x>=-1)).filter(p=>p.length>2);
+h+=P(cl(S.tallo),'pipe','ink')+P(S.maceta,'bg','ink')+P(S.rejilla,'leaf','ink')+P(S.tapa,'bg','ink');
+h+=`<path d="M${X(42)} ${Y(262)}V${Y(156)}L${X(97)} ${Y(148)}V${Y(135)}" fill="none" stroke="${V('water')}" stroke-width="3" stroke-dasharray="7 5"/><path d="M${X(80)} ${Y(56)}H${X(60)}L${X(42)} ${Y(50)}V${Y(-8)}" fill="none" stroke="${V('drain')}" stroke-width="3" stroke-dasharray="7 5"/>`;
+[-35,0,35].forEach(r=>h+=`<path d="M0 0C-16-30-14-62 0-84C14-62 16-30 0 0Z" transform="translate(${X(148)} ${Y(128)}) rotate(${35+r}) scale(1.5)" fill="${V('leaf')}"/>`);
+h+=T(X(60),Y(240),'Vaso: riego','start','w')+T(X(64),Y(202),'Cuchara','start','w')+L(X(64),Y(200),X(46),Y(158),'water')+T(X(72),Y(10),'Mismo vaso: drenaje','start','r')+T(X(196),Y(48),'Reserva')+L(X(195),Y(50),X(150),Y(55))+T(X(196),Y(68),'Rejilla')+L(X(195),Y(70),X(152),Y(75))+T(X(200),Y(88),'Sustrato')+L(X(199),Y(90),X(150),Y(95));
+$('cut').innerHTML=h}).catch(()=>{$('cut').innerHTML=T(20,40,'No se pudo cargar el corte.')});
+calc();$('m').addEventListener('input',calc);
+fetch('mallas.json').then(r=>r.json()).then(J=>{
+const el=$('v'),re=new THREE.WebGLRenderer({antialias:true,alpha:true});re.setPixelRatio(Math.min(devicePixelRatio,2));el.appendChild(re.domElement);
+const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(30,1,10,20000);sc.add(new THREE.HemisphereLight(0xffffff,0x4b6655,.8));const sun=new THREE.DirectionalLight(0xffffff,.6);sun.position.set(900,1500,1200);sc.add(sun);
+const G={};J.forEach(o=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(o.v.map(a=>a/10),3));g.setIndex(o.f);const q=g.toNonIndexed();q.computeVertexNormals();G[o.n]=q});
+const mt=(c,o=1)=>new THREE.MeshLambertMaterial({color:c,transparent:o<1,opacity:o,depthWrite:o===1});
+const M={p:mt(0xf3f5ef),s:mt(0xbfd8c4),g:mt(0xdfe8e0,.22),b:mt(0x8b9a90),l:mt(0x3aa655),l2:mt(0x278040),w:mt(0x1f7fe0),d:mt(0xd0651c),r:mt(0x5aa36b)};
+const lf=new THREE.SphereGeometry(1,10,8);let root,yaw=.55,dots=[];
+const me=(g,m,z=0,a=0)=>{const o=new THREE.Mesh(g,m);o.position.z=z;o.rotation.z=a;return o},cyl=(r,h,m)=>{const g=new THREE.CylinderGeometry(r,r,h,20);g.rotateX(Math.PI/2);return new THREE.Mesh(g,m)};
+const build=()=>{if(root)sc.remove(root);root=new THREE.Group();dots=[];const n=+$('m').value,e=+$('x').value*1.3,o=+$('o').value/100,xr=$('c').checked,inn=new THREE.Group();inn.rotation.x=-Math.PI/2;root.add(inn);
+const bk=new THREE.Mesh(new THREE.BoxGeometry(400,200,200),M.b);bk.position.z=100;inn.add(bk);inn.add(me(G.base,M.p,200));
+const zt=k=>250+PA*k+e*(k+1),top=zt(n-1)+PA+8,ms=cyl(16,top+90,M.b);ms.position.z=(top+90)/2;inn.add(ms);
+const tub=(a,z0,z1,m)=>{const c=cyl(3.4,Math.max(1,z1-z0),m);c.position.set(42*Math.cos(a),42*Math.sin(a),(z0+z1)/2);inn.add(c)};
+for(let k=0;k<n;k++){inn.add(me(G.tallo,xr?M.g:M.s,zt(k),k*Math.PI/6));
+for(let q=0;q<4;q++){const a=(30*k+90*q)*Math.PI/180,g=new THREE.Group(),sel=k==n-1&&q==3,u=sel?Math.min(1,o*4):0,w=sel?Math.max(0,o-.25)/.75*190:0;
+g.position.z=zt(k)+ZP+u*20;g.rotation.z=a;const i=new THREE.Group();i.position.x=w+e*.9;g.add(i);i.add(me(G.maceta,M.p));i.add(me(G.rejilla,M.r));const tz=me(G.tapon,M.r,8.2);tz.position.x=179.2+e*.4;tz.rotation.y=-Math.PI/2;i.add(tz);const tp=me(G.tapa,M.p,e*.35);tp.position.x=e*.2;i.add(tp);
+if($('h').checked){const pg=new THREE.Group();pg.position.set(150,0,88+e*.35);pg.rotation.y=35*Math.PI/180;i.add(pg);for(let j=0;j<9;j++){const f=new THREE.Mesh(lf,j%2?M.l:M.l2),t=j*Math.PI/4,c=j<8?1:0;f.scale.set(13,30,58);f.position.set(Math.cos(t)*34*c,Math.sin(t)*34*c,50+(c?0:16));f.rotation.set(-Math.sin(t)*.65*c,Math.cos(t)*.65*c,0);pg.add(f)}}
+inn.add(g);if(xr){tub(a,zt(k)+154,top,M.w);tub(a,236,zt(k)+64,M.d);for(let j=0;j<3;j++){const b=new THREE.Mesh(lf,M.w);b.scale.set(6,6,8);inn.add(b);dots.push([b,a,top,zt(k)+154,j/3+q*.07]);}const r=new THREE.Mesh(lf,M.d);r.scale.set(6,6,8);inn.add(r);dots.push([r,a,zt(k)+64,236,q*.21])}}}
+const ha=15*Math.PI/180;if(xr){const p=cyl(8,top-60,M.w);p.position.set(26.8*Math.cos(ha),26.8*Math.sin(ha),(top+60)/2+10);inn.add(p)}
+inn.add(me(G.corona,xr?M.g:M.p,top+e*.3,n*Math.PI/6));const cu=me(G.cubierta,M.p,top+64.4+e*.8);cu.rotation.x=Math.PI;inn.add(cu);
+sc.add(root);const H=top+170+e,W=el.clientWidth,h=el.clientHeight;re.setSize(W,h);cam.aspect=W/h;const D=Math.max(H*1.06,(620+e*2)*h/W)/(2*Math.tan(.2618))*1.08;cam.position.set(0,H*.47+D*.2,D);cam.lookAt(0,H*.47,0);cam.updateProjectionMatrix();draw(0)};
+const draw=t=>{root.rotation.y=yaw;dots.forEach(([b,a,z0,z1,p])=>{const f=(t/2600+p)%1;b.position.set(42*Math.cos(a),42*Math.sin(a),z0+(z1-z0)*f*f)});re.render(sc,cam)};
+let x0=null;el.onpointerdown=e=>{x0=e.clientX;el.setPointerCapture(e.pointerId)};el.onpointermove=e=>{if(x0===null)return;yaw+=(e.clientX-x0)*.01;x0=e.clientX;draw(0)};el.onpointerup=el.onpointercancel=()=>{x0=null};
+['m','o','x','c','h'].forEach(i=>$(i).addEventListener('input',build));
+const ro=new ResizeObserver(build);ro.observe(el);build();
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const lp=t=>{draw(t);requestAnimationFrame(lp)};requestAnimationFrame(lp)}
+}).catch(()=>{const p=document.createElement('p');p.style.padding='16px';p.textContent='No se pudo cargar el modelo 3D en este navegador.';$('v').appendChild(p)});
+}
+</script>

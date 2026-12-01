@@ -4,9 +4,10 @@ Piloto de validación de 12 plantas en un invernadero de 220 × 310 cm (Ávila).
 
 ## Configuración vigente
 
-- Torre modular impresa en 3D: 3 módulos × 4 plantas, canastillas comerciales con aro adaptador.
-- Riego en cascada recirculado, o un gotero por planta como alternativa.
+- Torre Xilema: 3 tallos × 4 macetas extraíbles, un conducto por planta, canastillas comerciales con aro adaptador.
+- Riego en paralelo desde la corona; ~1 L/min, un rebose por maceta.
 - Bomba de 12 V, control con ESP32 (diseño; sin firmware todavía).
+- El anexo describe la torre anterior en su sección 8: pendiente de actualizar a Xilema.
 
 ## Contenido
 
@@ -17,17 +18,19 @@ Piloto de validación de 12 plantas en un invernadero de 220 × 310 cm (Ávila).
 | `reports/Anexo adaptación invernadero 220x310.md` | Adaptación al invernadero real; **prevalece sobre el informe** |
 | `reports/plano-piloto-12.html` | Planos de la escalinata de 12 plantas |
 | `research_notes/` | Notas y fuentes |
-| `cad/torre.py` | Modelo paramétrico de la torre |
-| `cad/stl/` | Piezas vigentes; `comun` y `n3`, `n4`, `n6` según plantas por módulo |
-| `cad/torre.html` | Vista 3D (lee `mallas.json`) |
+| `cad/torre.py` | Torre anterior (sus STL se retiraron; este script los regenera en `cad/stl/`) |
+| `cad/xilema/stl/` | Piezas de Xilema; `aros/` trae los aros y la galga de las canastillas |
+| `cad/xilema/prototipo/` | Prototipo: kit de primeras pruebas por fases, con guía |
+| `cad/torre.html` | Vista 3D de la torre anterior (lee `mallas.json`) |
+| `cad/xilema/` | Torre Xilema, modelo y vista 3D (`torre.html`): un conducto y una maceta extraíble de 1,06 L por planta (0,18 L de reserva), boca a 35°, piezas ≤ 250 mm. Sin imprimir ni probar |
 
 ## Generar las piezas
 
 ```bash
 python3 -m venv .venv && .venv/bin/pip install manifold3d trimesh numpy
-cd cad && ../.venv/bin/python torre.py
+cd cad/xilema && ../../.venv/bin/python xilema.py && ../../.venv/bin/python pruebas.py
 ```
 
-Ver el modelo 3D: `cd cad && python3 -m http.server` y abrir `http://localhost:8000/torre.html`.
+Ver el modelo 3D: `cd cad/xilema && python3 -m http.server` y abrir `http://localhost:8000/torre.html`.
 
-No mezclar piezas de distinto N ni de versiones anteriores.
+Imprimir solo lo que hay en `cad/xilema/`. Los STL de la torre anterior siguen en el historial de git (commit `2dfd7ab`).
