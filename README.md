@@ -35,7 +35,7 @@ Doce plantas alrededor de un tallo modular con **un conducto por planta**: riega
 | Aire del sustrato | ≈ 12 % (estimado; mínimo del piloto, 10 %) |
 | Autonomía sin riego | ≈ 0,7 días a 0,6 L/día (estimada) |
 | PETG macizo | ≈ 5,9 kg |
-| Control | Bomba de 12 V y ESP32 (diseño; sin firmware todavía) |
+| Control | Bomba de 12 V y XIAO ESP32-S3 con web propia ([firmware](firmware/README.md), sin probar en placa) |
 
 **Límites:** máximo 12 plantas por torre, corona solo para 3 tallos y mástil DN32 **anclado** (sin anclar, vuelca). Si se recircula, el agua de las plantas se mezcla en el depósito.
 
@@ -62,6 +62,7 @@ El anexo describe la torre anterior en su sección 8: pendiente de actualizar a 
 | `research_notes/` | Notas y fuentes |
 | `cad/torre.py` | Torre anterior (sus STL se retiraron; este script los regenera en `cad/stl/`) |
 | `cad/xilema/stl/` | Piezas de Xilema; `aros/` trae los aros y la galga de las canastillas |
+| `firmware/` | Control con ESP32 (PlatformIO), web y simulador; sin probar en placa ([guía](firmware/README.md)) |
 | `docs/img/` | Animaciones e imágenes de este README |
 | `cad/xilema/prototipo/` | Prototipo: kit de primeras pruebas por fases, con guía |
 | `cad/torre.html` | Vista 3D de la torre anterior (lee `mallas.json`) |
