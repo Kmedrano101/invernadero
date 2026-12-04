@@ -77,8 +77,8 @@ def maceta():
         m -= box(XB-1,XB+14,.8,NIV+7,NIV+17).translate((0,y*2.4,0))                # rebose de emergencia y respiradero, sobre el canal
         for yy in (14,20): m -= M.cylinder(30,2).translate((0,0,-15)).rotate((0,45,0)).translate((XB+3,y*yy,29))  # respiraderos en angulo
     return m - losa(0,400)
-def rejilla(patas=((80,45),(80,-45),(134,0)), xp=104):
-    g = cont(34,2.5); z = 34
+def rejilla(patas=((80,45),(80,-45),(134,0)), xp=104, holgura=None):   # holgura: ajuste perimetral ceñido (mm) y trasera copiada de la maceta
+    g = cont(34, 2.5 if holgura is None else PARED+holgura); z = 34
     p = hull(g, g.translate((0,0,2.4)))
     for i in range(16):
         for j in range(-10,11):
@@ -89,7 +89,10 @@ def rejilla(patas=((80,45),(80,-45),(134,0)), xp=104):
     for a in range(0,360,45): c -= rot(box(10,18,1.5,-1,27),a).translate((xp,0,0))
     p = p - cyl(9,13.4,z=30,x=xp) + c
     for x,y in patas: p += cyl(31.5,3,z=2.9,x=x,y=y)
-    return p - box(50,71.5,95,30,45)
+    if holgura is None: return p - box(50,71.5,95,30,45)
+    m = maceta() ^ box(30,90,99,28,46)                                     # espaldar, nervio y lo que haya junto a la placa
+    for k in range(8): p -= m.translate((holgura*math.cos(k*math.pi/4), holgura*math.sin(k*math.pi/4), 0))
+    return p - m
 def tapa():
     o = hull(cont(0), cont(HM*EXT)); f = hull(cont(0,2.4), cont(HM*EXT,2.4)) - hull(cont(-1,4.0), cont(HM*EXT+1,4.0))
     h = (o ^ losa(0.03,2.2)) + (f ^ losa(-5,0.04)) - box(50,67,95,0,zr(58)-.1) + ((hull(cont(0,PARED-.2),cont(HM*EXT,PARED-.2))-hull(cont(-1,2.6),cont(HM*EXT+1,2.6))) ^ losa(-3.4,-2.2) ^ box(118,132,200,0,300))

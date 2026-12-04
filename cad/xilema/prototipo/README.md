@@ -16,11 +16,15 @@ Los encajes no se escalan: reducir un STL en porcentaje cambia holguras, orifici
 
 Si 0,35 no es la mejor, cambia la holgura en `hembra()` de `xilema.py` y regenera **antes de la fase B**.
 
-## Fase B: riego y primera planta (≈ 300 g)
+## Fase B: riego y primera planta (≈ 300 g; ≈ 600 g con `tallo_ensayo`)
 
 `banco`, `dosificador`, `ensayo_maceta`, `ensayo_rejilla`, `ensayo_tapa` y el `tapon` de la fase A. Además, un aro de `../stl/aros/aro_*.stl` elegido con `../stl/aros/galga.stl` y tu canastilla.
 
 La maceta de ensayo tiene **reales** el espaldar, el enganche, la cuchara, los reboses, los respiraderos, la altura, la boca a 35° y el hueco de 56 mm. Está **reducido** el cuerpo: 118 × 115 × 153 mm, 0,57 L de sustrato (54 % de la final), 0,07 L de reserva, pared de 1,3 mm.
+
+- `ensayo_rejilla`: ajustada a la pared con 0,5 mm de holgura y copiando el espaldar, para que el sustrato no caiga a la reserva. Entra casi de canto y se abate al llegar al fondo. Ponle geotextil encima: los agujeros de drenaje son de 4 mm.
+- `ensayo_tapa`: cerrada atrás, con una rendija de ventilación de 2,5 × 36 mm.
+- `tallo_ensayo` (opcional, 295 g): tallo mínimo para colgar hasta 4 macetas de ensayo en un tubo DN32. Solo lleva sus 4 conductos, los enganches reales, el paso del mástil y 4 almas; 185 mm de alto, no se apila ni lleva corona. El dosificador encaja en lo alto de cada conducto. Pon un vaso bajo cada conducto para el drenaje.
 
 1. Repasa el orificio del `dosificador` con broca de 2 mm.
 2. Atornilla `banco` a una tabla vertical (6 tornillos M5 con arandela), con un vaso debajo del conducto.
