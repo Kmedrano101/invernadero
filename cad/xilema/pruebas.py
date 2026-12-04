@@ -55,21 +55,27 @@ def ensayo_maceta(): return ens(X.maceta)
 HOLG = 0.5                                                   # holgura rejilla-pared (mm)
 def ensayo_rejilla(): return ens(lambda: X.rejilla(patas=((78,36),(78,-36),(112,18),(112,-18)), xp=88, holgura=HOLG))
 TE = (15.0, 200.0)                                           # tallo de ensayo: tramo util (las macetas van de ZP-15 a ZP+156)
-def tallo_ensayo():                                          # tallo minimo para 4 macetas: sus 4 conductos, enganches, mastil y almas
-    s, neg = cyl(PASO-.3, X.MAST+2.2), M()
+PATA = (105.0, 1.2)                                          # tallo de ensayo: alcance de las patas a 45 grados y medio grosor
+def tallo_ensayo():                                          # tallo minimo autoportante para 4 macetas: sin mastil, cruz de almas y 4 patas
+    z0, zt = TE[0], TE[1]-14; s, neg = M(), M()
+    for q in range(2): s += X.rot(prisma([(-RC,z0),(RC,z0),(RC,zt),(-RC,zt)], .9), 90*q)             # cruz central
+    for q in range(4):                                                              # aligeramientos en rombo (sin puentes)
+        for zc in np.arange(z0+62, zt-14, 26): s -= X.rot(prisma([(21,zc-11),(32,zc),(21,zc+11),(10,zc)], 3), 90*q)
+    for q in range(4):
+        R, w = PATA; s += X.rot(prisma([(0,z0),(R,z0),(R,z0+5),(40,z0+30),(0,z0+30)], w) + cyl(3,9,z=z0,x=R-6), 45+90*q)  # pata con pie
     for q in range(4):
         a = 90*q; x,y = X.pol(RC,a); p = M()
         s += cyl(PASO+X.ENC-10, RT, x=x, y=y)                                       # conducto libre arriba: encaja el dosificador
-        s += X.rot(prisma([(17.5,0),(RC,0),(RC,TE[1]-14),(17.5,TE[1]-14)], .9), a)
-        for z0,z1 in ((ZP-4,ZP+38+X.SUBE+5),(ZP+80,ZP+122+X.SUBE+5)):
-            p += hull(box(34.5,48,7.6,z0,z1), box(40.6,44,3,z0-11,z1+9))
+        for za,zb in ((ZP-4,ZP+38+X.SUBE+5),(ZP+80,ZP+122+X.SUBE+5)):
+            p += hull(box(34.5,48,7.6,za,zb), box(40.6,44,3,za-11,zb+9))
         p += prisma([(40,ZP+38-17-17),(57,ZP+38-17),(57,ZP+80),(40,ZP+80)], 19)
         s += X.rot(p,a)
         n = X.hembra() + box(48,62,8.5,ZP-2,ZP+58)
-        for z0,z1 in ((ZP-2,ZP+38+X.SUBE),(ZP+84,ZP+122+X.SUBE)):
-            n += box(36.5,62,5.5,z0,z1) + hull(box(36.5,47.5,5.5,z0-.1,z0+.1), cyl(.2,RB,z=z0-6,x=RC))
+        for za,zb in ((ZP-2,ZP+38+X.SUBE),(ZP+84,ZP+122+X.SUBE)):
+            n += box(36.5,62,5.5,za,zb) + hull(box(36.5,47.5,5.5,za-.1,za+.1), cyl(.2,RB,z=za-6,x=RC))
+        n += box(RC-1, RC+RT+1, 2.2, z0-1, z0+6)                                      # salida del drenaje hacia fuera, al plato
         neg += X.rot(n,a) + cyl(PASO+20,RB,z=-1,x=x,y=y)
-    return ((s - neg - cyl(300,X.MAST,z=-5)) ^ box(-99,99,99,TE[0],TE[1])).translate((0,0,-TE[0]))
+    return ((s - neg) ^ box(-200,200,200,z0,TE[1])).translate((0,0,-z0))
 VENT = (64.6, 2.5, 18.0)                                     # rendija de ventilacion: inicio x (delante del espaldar), ancho, semilargo
 def ensayo_tapa():                                           # tapa cerrada atras (solo la placa; el faldon sigue recortado) con rendija
     def f():
