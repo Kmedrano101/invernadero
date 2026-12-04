@@ -24,7 +24,7 @@ La maceta de ensayo tiene **reales** el espaldar, el enganche, la cuchara, los r
 
 - `ensayo_rejilla`: ajustada a la pared con 0,5 mm de holgura y copiando el espaldar, para que el sustrato no caiga a la reserva. Entra casi de canto y se abate al llegar al fondo. Ponle geotextil encima: los agujeros de drenaje son de 4 mm.
 - `ensayo_tapa`: cerrada atrás, con una rendija de ventilación de 2,5 × 36 mm.
-- `tallo_ensayo` (opcional, 295 g): tallo mínimo para colgar hasta 4 macetas de ensayo en un tubo DN32. Solo lleva sus 4 conductos, los enganches reales, el paso del mástil y 4 almas; 185 mm de alto, no se apila ni lleva corona. El dosificador encaja en lo alto de cada conducto. Pon un vaso bajo cada conducto para el drenaje.
+- `tallo_ensayo` (opcional, 289 g): tallo mínimo y **autoportante** para 4 macetas de ensayo, sin mástil. Lleva sus 4 conductos, los enganches reales, una cruz de almas aligerada y 4 patas a 45° (entre macetas, Ø158 mm). 185 mm de alto; no se apila ni lleva corona. El dosificador encaja en lo alto de cada conducto. El drenaje sale por una ranura en la base de cada conducto: ponlo sobre un plato o bandeja de Ø ≥ 30 cm. Estable con 3 de 4 macetas llenas; no lo dejes con solo 2 contiguas.
 
 1. Repasa el orificio del `dosificador` con broca de 2 mm.
 2. Atornilla `banco` a una tabla vertical (6 tornillos M5 con arandela), con un vaso debajo del conducto.
