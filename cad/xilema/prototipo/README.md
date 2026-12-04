@@ -16,7 +16,7 @@ Los encajes no se escalan: reducir un STL en porcentaje cambia holguras, orifici
 
 Si 0,35 no es la mejor, cambia la holgura en `hembra()` de `xilema.py` y regenera **antes de la fase B**.
 
-## Fase B: riego y primera planta (≈ 300 g; ≈ 600 g con `tallo_ensayo`)
+## Fase B: riego y primera planta (≈ 300 g; ≈ 670 g con `tallo_ensayo` y `corona_ensayo`)
 
 `banco`, `dosificador`, `ensayo_maceta`, `ensayo_rejilla`, `ensayo_tapa` y el `tapon` de la fase A. Además, un aro de `../stl/aros/aro_*.stl` elegido con `../stl/aros/galga.stl` y tu canastilla.
 
@@ -24,7 +24,8 @@ La maceta de ensayo tiene **reales** el espaldar, el enganche, la cuchara, los r
 
 - `ensayo_rejilla`: ajustada a la pared con 0,5 mm de holgura y copiando el espaldar, para que el sustrato no caiga a la reserva. Entra casi de canto y se abate al llegar al fondo. Ponle geotextil encima: los agujeros de drenaje son de 4 mm.
 - `ensayo_tapa`: cerrada atrás, con una rendija de ventilación de 2,5 × 36 mm.
-- `tallo_ensayo` (opcional, 289 g): tallo mínimo y **autoportante** para 4 macetas de ensayo, sin mástil. Lleva sus 4 conductos, los enganches reales, una cruz de almas aligerada y 4 patas a 45° (entre macetas, Ø158 mm). 185 mm de alto; no se apila ni lleva corona. El dosificador encaja en lo alto de cada conducto. El drenaje sale por una ranura en la base de cada conducto: ponlo sobre un plato o bandeja de Ø ≥ 30 cm. Estable con 3 de 4 macetas llenas; no lo dejes con solo 2 contiguas.
+- `tallo_ensayo` (opcional, 278 g): tallo mínimo y **autoportante** para 4 macetas de ensayo, sin mástil. Sus 4 conductos están 15 mm más cerca del centro que en la torre (radio 27 en vez de 42), con los enganches reales; cruz de almas aligerada y 4 patas a 45° (Ø158 mm). 207 mm de alto; no se apila. El drenaje sale por una ranura en la base de cada conducto: ponlo sobre un plato o bandeja de Ø ≥ 30 cm. Estable con 3 de 4 macetas llenas; no lo dejes con solo 2 contiguas.
+- `corona_ensayo` (66 g) + `tapa_corona_ensayo` (20 g): cuenco de carga constante que encaja en lo alto de los 4 conductos. 4 orificios de 2 mm (repásalos con broca), rebose a 30 mm sobre ellos. Espiga de entrada para manguera de 8 mm de diámetro interior (bomba) y espiga de rebose para 12 mm, que devuelve el sobrante al depósito. Los 4 orificios gastan ≈ 0,35 L/min; si la bomba da mucho más, el nivel sube sobre el rebose y el caudal aumenta: usa pulsos cortos o una bomba pequeña (≤ 2 L/min). Las macetas se pueden sacar con la corona puesta.
 
 1. Repasa el orificio del `dosificador` con broca de 2 mm.
 2. Atornilla `banco` a una tabla vertical (6 tornillos M5 con arandela), con un vaso debajo del conducto.
