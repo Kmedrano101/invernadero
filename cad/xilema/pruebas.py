@@ -54,28 +54,50 @@ def ens(f):
 def ensayo_maceta(): return ens(X.maceta)
 HOLG = 0.5                                                   # holgura rejilla-pared (mm)
 def ensayo_rejilla(): return ens(lambda: X.rejilla(patas=((78,36),(78,-36),(112,18),(112,-18)), xp=88, holgura=HOLG))
-TE = (15.0, 200.0)                                           # tallo de ensayo: tramo util (las macetas van de ZP-15 a ZP+156)
+TE = (15.0, 222.0)                                           # tallo de ensayo: tramo util (las macetas van de ZP-15 a ZP+156)
 PATA = (105.0, 1.2)                                          # tallo de ensayo: alcance de las patas a 45 grados y medio grosor
-def tallo_ensayo():                                          # tallo minimo autoportante para 4 macetas: sin mastil, cruz de almas y 4 patas
+DX = 15.0                                                    # acercamiento de cada conducto (con su enganche y maceta) al centro
+def tallo_ensayo(dx=None):                                   # tallo minimo autoportante para 4 macetas: sin mastil, cruz de almas y 4 patas
+    dx = DX if dx is None else dx; rc = RC - dx
     z0, zt = TE[0], TE[1]-14; s, neg = M(), M()
-    for q in range(2): s += X.rot(prisma([(-RC,z0),(RC,z0),(RC,zt),(-RC,zt)], .9), 90*q)             # cruz central
+    for q in range(2): s += X.rot(prisma([(-rc,z0),(rc,z0),(rc,zt),(-rc,zt)], .9), 90*q)             # cruz central
     for q in range(4):                                                              # aligeramientos en rombo (sin puentes)
-        for zc in np.arange(z0+62, zt-14, 26): s -= X.rot(prisma([(21,zc-11),(32,zc),(21,zc+11),(10,zc)], 3), 90*q)
+        for zc in np.arange(z0+62, zt-14, 26):
+            if rc - RT - 3 > 12: s -= X.rot(prisma([(8+(rc-RT-11)/2-11+11,zc-11),(rc-RT-2,zc),(8+(rc-RT-11)/2,zc+11),(9,zc)], 3) ^ box(9,rc-RT-2,4,zc-11,zc+11), 90*q)
     for q in range(4):
         R, w = PATA; s += X.rot(prisma([(0,z0),(R,z0),(R,z0+5),(40,z0+30),(0,z0+30)], w) + cyl(3,9,z=z0,x=R-6), 45+90*q)  # pata con pie
     for q in range(4):
-        a = 90*q; x,y = X.pol(RC,a); p = M()
-        s += cyl(PASO+X.ENC-10, RT, x=x, y=y)                                       # conducto libre arriba: encaja el dosificador
+        a = 90*q; p = M()
+        p += cyl(PASO+X.ENC-10, RT, x=RC)                                           # conducto libre arriba: encaja el dosificador
         for za,zb in ((ZP-4,ZP+38+X.SUBE+5),(ZP+80,ZP+122+X.SUBE+5)):
             p += hull(box(34.5,48,7.6,za,zb), box(40.6,44,3,za-11,zb+9))
         p += prisma([(40,ZP+38-17-17),(57,ZP+38-17),(57,ZP+80),(40,ZP+80)], 19)
-        s += X.rot(p,a)
+        s += X.rot(p.translate((-dx,0,0)),a)
         n = X.hembra() + box(48,62,8.5,ZP-2,ZP+58)
         for za,zb in ((ZP-2,ZP+38+X.SUBE),(ZP+84,ZP+122+X.SUBE)):
             n += box(36.5,62,5.5,za,zb) + hull(box(36.5,47.5,5.5,za-.1,za+.1), cyl(.2,RB,z=za-6,x=RC))
-        n += box(RC-1, RC+RT+1, 2.2, z0-1, z0+6)                                      # salida del drenaje hacia fuera, al plato
-        neg += X.rot(n,a) + cyl(PASO+20,RB,z=-1,x=x,y=y)
+        n += box(RC-1, RC+RT+1, 2.2, z0-1, z0+6) + cyl(PASO+20,RB,z=-1,x=RC)            # salida del drenaje hacia fuera; paso del conducto
+        neg += X.rot(n.translate((-dx,0,0)),a)
     return ((s - neg) ^ box(-200,200,200,z0,TE[1])).translate((0,0,-z0))
+RCO = 40.0                                                   # radio exterior de la corona de ensayo (pared 2,4)
+TUBOS = (8.0, 12.0)                                          # diametro interior de manguera: entrada de la bomba y retorno del rebose
+def espiga(di, z, a, Rb):                                    # espiga horizontal hacia fuera en la pared (angulo a), con apoyo a 45 grados
+    ro = di/2 + .3; L = 18
+    e = M.cylinder(L, ro).rotate((0,90,0)).translate((Rb-2, 0, z)) + M.cylinder(3, ro+1).rotate((0,90,0)).translate((Rb+L-5, 0, z))
+    e += prisma([(Rb-2, z-ro-(L+1)), (Rb-2, z), (Rb+L-2, z)], ro*.7) ^ box(Rb-2, Rb+L, ro, 0, z)
+    return X.rot(e, a), X.rot(M.cylinder(L+12, di/2-1).rotate((0,90,0)).translate((Rb-8, 0, z)), a)
+def corona_ensayo():                                         # cuenco de carga constante sobre los 4 conductos del tallo de ensayo
+    Rb, F, H = RCO, 4.0, 56.0; zo = 6.8                     # radio, suelo, alto; cota de salida del orificio
+    c = cyl(H, Rb) - cyl(H, Rb-2.4, z=F); neg = M()
+    for q in range(4):
+        x,y = X.pol(RC-DX, 90*q)
+        c += cyl(zo, 4, x=x, y=y)                            # peana: el sedimento queda abajo
+        neg += cyl(3.3, RT+.3, z=-.01, x=x, y=y) + cyl(30, 1.0, z=-1, x=x, y=y)   # encaje en el conducto; orificio de 2 mm (repasar con broca)
+    for di, z, a in ((TUBOS[0], F+TUBOS[0]/2+2, 45), (TUBOS[1], zo+30+TUBOS[1]/2-1, 225)):  # entrada abajo; rebose con su fondo a 30 mm sobre el orificio
+        e, b = espiga(di, z, a, Rb); c += e; neg += b
+    return c - neg
+def tapa_corona_ensayo():                                    # tapa opaca, sin paso de mastil
+    return cyl(2.4, RCO+2) + (cyl(8, RCO-2.8) - cyl(9, RCO-4.6, z=-1))
 VENT = (64.6, 2.5, 18.0)                                     # rendija de ventilacion: inicio x (delante del espaldar), ancho, semilargo
 def ensayo_tapa():                                           # tapa cerrada atras (solo la placa; el faldon sigue recortado) con rendija
     def f():
@@ -89,7 +111,7 @@ def volar(x):                                                # area de caras con
 if __name__ == "__main__":
     A = dict(milano_macho=milano_macho(), milano_hembra_025=milano_hembra(.25,1), milano_hembra_035=milano_hembra(.35,2), milano_hembra_045=milano_hembra(.45,3),
              encaje_inferior=encaje_inferior(), encaje_superior=encaje_superior(), casquillo_tapon=casquillo(), tapon=X.tapon())
-    B = dict(banco=banco(), dosificador=dosificador(), ensayo_maceta=ensayo_maceta(), ensayo_rejilla=ensayo_rejilla(), ensayo_tapa=ensayo_tapa(), tallo_ensayo=tallo_ensayo())
+    B = dict(banco=banco(), dosificador=dosificador(), ensayo_maceta=ensayo_maceta(), ensayo_rejilla=ensayo_rejilla(), ensayo_tapa=ensayo_tapa(), tallo_ensayo=tallo_ensayo(), corona_ensayo=corona_ensayo(), tapa_corona_ensayo=tapa_corona_ensayo())
     for f in ("fase_A","fase_B","fase_C"): shutil.rmtree(f"{D}/{f}", ignore_errors=True)   # conserva README.md
     def guarda(f, n, m):
         os.makedirs(f"{D}/{f}", exist_ok=True); x = tri(m)
