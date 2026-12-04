@@ -52,16 +52,38 @@ def ens(f):
     try: return f()
     finally: X.cont, X.PARED, X.XD, X.XM = g
 def ensayo_maceta(): return ens(X.maceta)
-def ensayo_rejilla(): return ens(lambda: X.rejilla(patas=((78,36),(78,-36),(112,18),(112,-18)), xp=88))
-def ensayo_tapa():
-    return ens(X.tapa)
+HOLG = 0.5                                                   # holgura rejilla-pared (mm)
+def ensayo_rejilla(): return ens(lambda: X.rejilla(patas=((78,36),(78,-36),(112,18),(112,-18)), xp=88, holgura=HOLG))
+TE = (15.0, 200.0)                                           # tallo de ensayo: tramo util (las macetas van de ZP-15 a ZP+156)
+def tallo_ensayo():                                          # tallo minimo para 4 macetas: sus 4 conductos, enganches, mastil y almas
+    s, neg = cyl(PASO-.3, X.MAST+2.2), M()
+    for q in range(4):
+        a = 90*q; x,y = X.pol(RC,a); p = M()
+        s += cyl(PASO+X.ENC-10, RT, x=x, y=y)                                       # conducto libre arriba: encaja el dosificador
+        s += X.rot(prisma([(17.5,0),(RC,0),(RC,TE[1]-14),(17.5,TE[1]-14)], .9), a)
+        for z0,z1 in ((ZP-4,ZP+38+X.SUBE+5),(ZP+80,ZP+122+X.SUBE+5)):
+            p += hull(box(34.5,48,7.6,z0,z1), box(40.6,44,3,z0-11,z1+9))
+        p += prisma([(40,ZP+38-17-17),(57,ZP+38-17),(57,ZP+80),(40,ZP+80)], 19)
+        s += X.rot(p,a)
+        n = X.hembra() + box(48,62,8.5,ZP-2,ZP+58)
+        for z0,z1 in ((ZP-2,ZP+38+X.SUBE),(ZP+84,ZP+122+X.SUBE)):
+            n += box(36.5,62,5.5,z0,z1) + hull(box(36.5,47.5,5.5,z0-.1,z0+.1), cyl(.2,RB,z=z0-6,x=RC))
+        neg += X.rot(n,a) + cyl(PASO+20,RB,z=-1,x=x,y=y)
+    return ((s - neg - cyl(300,X.MAST,z=-5)) ^ box(-99,99,99,TE[0],TE[1])).translate((0,0,-TE[0]))
+VENT = (64.6, 2.5, 18.0)                                     # rendija de ventilacion: inicio x (delante del espaldar), ancho, semilargo
+def ensayo_tapa():                                           # tapa cerrada atras (solo la placa; el faldon sigue recortado) con rendija
+    def f():
+        o = hull(X.cont(0), X.cont(X.HM*X.EXT)) ^ X.losa(0.03,2.2) ^ box(50,67.5,95,0,400)
+        x0, a, hw = VENT
+        return max((X.tapa() + o - box(x0,x0+a,hw,0,400)).decompose(), key=lambda p: p.volume())
+    return ens(f)
 def volar(x):                                                # area de caras con voladizo > 45 grados, sin contar la base
     n = x.face_normals[:,2]; zc = x.triangles_center[:,2]; lo = x.triangles[:,:,2].min(1)
     k = (n < -.72) & (lo > x.bounds[0][2]+.15); return x.area_faces[k].sum()
 if __name__ == "__main__":
     A = dict(milano_macho=milano_macho(), milano_hembra_025=milano_hembra(.25,1), milano_hembra_035=milano_hembra(.35,2), milano_hembra_045=milano_hembra(.45,3),
              encaje_inferior=encaje_inferior(), encaje_superior=encaje_superior(), casquillo_tapon=casquillo(), tapon=X.tapon())
-    B = dict(banco=banco(), dosificador=dosificador(), ensayo_maceta=ensayo_maceta(), ensayo_rejilla=ensayo_rejilla(), ensayo_tapa=ensayo_tapa())
+    B = dict(banco=banco(), dosificador=dosificador(), ensayo_maceta=ensayo_maceta(), ensayo_rejilla=ensayo_rejilla(), ensayo_tapa=ensayo_tapa(), tallo_ensayo=tallo_ensayo())
     for f in ("fase_A","fase_B","fase_C"): shutil.rmtree(f"{D}/{f}", ignore_errors=True)   # conserva README.md
     def guarda(f, n, m):
         os.makedirs(f"{D}/{f}", exist_ok=True); x = tri(m)
