@@ -96,6 +96,17 @@ def corona_ensayo():                                         # cuenco de carga c
     for di, z, a in ((TUBOS[0], F+TUBOS[0]/2+2, 45), (TUBOS[1], zo+30+TUBOS[1]/2-1, 225)):  # entrada abajo; rebose con su fondo a 30 mm sobre el orificio
         e, b = espiga(di, z, a, Rb); c += e; neg += b
     return c - neg
+def plato_ensayo(h=15.0, k=.12, cz=3.0):                    # plato simple para un solo modulo: se riega por arriba; rebose central que cae por el centro del tallo
+    Rb, zo = RCO, 4.3; Fc = zo+cz; H = zo+h+8                # zo = salida del orificio (1 mm de labio); cono a 45 grados de cz mm; h = carga del rebose
+    c = cyl(H, Rb) - cyl(H, Rb-2.4, z=Fc+3) + cyl(zo+h, 8); neg = cyl(H+2, 6, z=-1)   # tubo de rebose de 12 mm interior
+    for q in range(4):
+        x,y = X.pol(RC-DX, 90*q)
+        neg += M.cylinder(cz+.01, 1.0, 1.0+cz).translate((x,y,zo))                     # cono de entrada al orificio
+        neg += M.cylinder(3+.01, 1.0+cz, 1.0+cz+3/k).translate((x,y,Fc)) ^ cyl(H, Rb-2.4)   # fondo en embudo (pendiente k): vacia del todo
+        neg += cyl(3.3, RT+.3, z=-.01, x=x, y=y) + M.cylinder(.61, RT+.9, RT+.3).translate((x,y,-.01)) + cyl(30, 1.0, z=-1, x=x, y=y)   # encaje con chaflan (pata de elefante); orificio de 2 mm
+    return c - (neg - cyl(zo+h, 8) + cyl(H+2, 6, z=-1))
+def tapa_plato_ensayo():                                     # la tapa de la corona con paso de 14 mm para la manguera, lejos del rebose
+    x,y = X.pol(20, 45); return tapa_corona_ensayo() - cyl(20, 7, z=-5, x=x, y=y)
 def tapa_corona_ensayo():                                    # tapa opaca, sin paso de mastil
     return cyl(2.4, RCO+2) + (cyl(8, RCO-2.8) - cyl(9, RCO-4.6, z=-1))
 VENT = (64.6, 2.5, 18.0)                                     # rendija de ventilacion: inicio x (delante del espaldar), ancho, semilargo
@@ -111,7 +122,7 @@ def volar(x):                                                # area de caras con
 if __name__ == "__main__":
     A = dict(milano_macho=milano_macho(), milano_hembra_025=milano_hembra(.25,1), milano_hembra_035=milano_hembra(.35,2), milano_hembra_045=milano_hembra(.45,3),
              encaje_inferior=encaje_inferior(), encaje_superior=encaje_superior(), casquillo_tapon=casquillo(), tapon=X.tapon())
-    B = dict(banco=banco(), dosificador=dosificador(), ensayo_maceta=ensayo_maceta(), ensayo_rejilla=ensayo_rejilla(), ensayo_tapa=ensayo_tapa(), tallo_ensayo=tallo_ensayo(), corona_ensayo=corona_ensayo(), tapa_corona_ensayo=tapa_corona_ensayo())
+    B = dict(banco=banco(), dosificador=dosificador(), ensayo_maceta=ensayo_maceta(), ensayo_rejilla=ensayo_rejilla(), ensayo_tapa=ensayo_tapa(), tallo_ensayo=tallo_ensayo(), corona_ensayo=corona_ensayo(), tapa_corona_ensayo=tapa_corona_ensayo(), plato_ensayo=plato_ensayo(), tapa_plato_ensayo=tapa_plato_ensayo())
     for f in ("fase_A","fase_B","fase_C"): shutil.rmtree(f"{D}/{f}", ignore_errors=True)   # conserva README.md
     def guarda(f, n, m):
         os.makedirs(f"{D}/{f}", exist_ok=True); x = tri(m)
